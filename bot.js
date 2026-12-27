@@ -8,12 +8,12 @@ G.Bot = function (s, id, tipo) { // restituisce un'azione
   if (!p || !p.dentro) return null;
   if (s.sir) return s.sir.chi.includes(id) && !(s.sir.ok || {})[id] && x < .45 ? { t: 'bevuto', id } : null;
   const o = s.off.find(o => o.a === id); if (o) { const costo = M.rifiuto(s, p, o); return { t: 'rispondi', id, k: o.k, x: o.premio || p.s + o.n <= sete ? true : costo ? x > .35 : x < .25 } }
-  const c = r && M.MAZZO[r.c], gioca = M.inSfida(s, id), altri = () => caso(M.dentro(s).filter(g => g.id !== id)).id;
+  const c = r && M.mazzo(s)[r.c], gioca = M.inSfida(s, id), altri = () => caso(M.dentro(s).filter(g => g.id !== id)).id;
   if (r && r.fase === 'asta' && r.offerte[id] === undefined) return { t: 'offri', id, x: x < att ? Math.min(p.c, 1 + Math.floor(Math.random() * 7)) : 0 };
   if (r && r.fase === 'voto' && !gioca && !r.voti[id]) return { t: 'vota', id, sq: Math.floor(Math.random() * r.sq.length), x: 1 + Math.floor(Math.random() * 3) };
   if (r && r.fase === 'pronti') {
     if (gioca && M.conPosta(s, r, p) && r.vuole[id] === undefined) return { t: 'vuole', id, x: Math.random() < Math.max(.05, Math.min(.95, 1.1 - p.s / sete)) };
-    if (c.t === 'O' && r.pres !== id && (!gioca || M.tuttiGiocano(c)) && !r.punt.some(b => b.id === id) && p.c > 0 && x < att * .6) return { t: 'punta', id, sq: gioca ? M.squadraDi(r, id) : Math.floor(Math.random() * r.p.length), x: Math.min(p.c, 1 + Math.floor(Math.random() * 8)) };
+    if (c.bet !== 'no' && r.pres !== id && (!gioca || M.tuttiGiocano(c) && c.bet === 'chi') && !r.punt.some(b => b.id === id) && p.c > 0 && x < att * .6) return { t: 'punta', id, sq: gioca ? M.squadraDi(r, id) : Math.floor(Math.random() * r.p.length), x: Math.min(p.c, 1 + Math.floor(Math.random() * 8)) };
     if (gioca && r.ass[id] === undefined && p.c > 8 && x < .12) return { t: 'assicura', id };
     if (gioca && r.vuole[id] && r.rad[id] === undefined && p.c > 6 && M.conPosta(s, r, p) && x > .9) return { t: 'raddoppia', id };
   }
