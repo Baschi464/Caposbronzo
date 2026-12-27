@@ -26,7 +26,7 @@ You need at least 4 people, each with a phone. There is nothing to install and n
 
 You can choose to have no limit, and you can change it later in **Gang**. Sex is only used for the men against women challenges.
 
-To look around on your own first, tap **Try it against bots**.
+To look around on your own first, tap **Try it against bots**. The **Rules** button on the first screen and in the waiting room opens the rules in your language.
 
 Keep the app open and the volume up, because a locked phone does not play the hourly siren.
 
