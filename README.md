@@ -4,10 +4,10 @@ A drinking game driven by an internal economy, a voting system, a betting system
 
 **Play it here: https://baschi464.github.io/Caposbronzo/**
 
-You need at least 4 people, each with a phone. There is nothing to install and no account to create. The app is in Italian.
+You need at least 4 people, each with a phone. There is nothing to install and no account to create. The app speaks Italian, English, French, Spanish, German, Portuguese, Dutch and Japanese.
 
 <p align="center">
-  <img src="docs/home.png" width="230" alt="First screen: name, sex and personal sip limit">
+  <img src="docs/home.png" width="230" alt="First screen: language, name, sex and personal sip limit">
   <img src="docs/challenge.png" width="230" alt="A one against one challenge, with what each player chose">
   <img src="docs/betting.png" width="230" alt="Betting on a challenge, with the current odds">
 </p>
@@ -20,13 +20,13 @@ You need at least 4 people, each with a phone. There is nothing to install and n
 
 ## How to play
 
-1. One player opens the link, enters a name, sex and personal sip limit, then taps **Crea una stanza**. That player is the Boss.
+1. One player opens the link, enters a name, sex and personal sip limit, then taps **Create a room**. That player is the Boss.
 2. The others scan the QR code, or open the link and type the 4-letter room code. They fill in the same details and join.
-3. With 4 or more people in the room, the Boss taps **Inizia**.
+3. With 4 or more people in the room, the Boss taps **Start**.
 
-You can choose to have no limit, and you can change it later in **Banda**. Sex is only used for the men against women challenges.
+You can choose to have no limit, and you can change it later in **Gang**. Sex is only used for the men against women challenges.
 
-To look around on your own first, tap **Prova contro i bot**.
+To look around on your own first, tap **Try it against bots**.
 
 Keep the app open and the volume up, because a locked phone does not play the hourly siren.
 
@@ -49,17 +49,17 @@ In challenges where people already drink while playing, there is no choice to ma
   <img src="docs/result.png" width="230" alt="The glasses show who won the vote">
 </p>
 
-### The shop (Il Bancone)
+### The Bar
 
 Everyone starts with 20 sbronzi.
 
 | Item | Price | What it does |
 | --- | --- | --- |
-| Bevi | 4 | One sip for you |
-| Fai bere | 4 | One sip for someone else, who drinks it or pays 3 to pour it into the plant |
-| Raddoppio | from 5 | You play for 6 sips instead of 3 |
-| Assicurazione | depends on the prize | If you lose, you get part of the prize back and the sips go the way you wanted. If you wanted to drink, you get one sip less |
-| Scegli la prossima | 15 | You pick the next challenge |
+| Drink | 4 | One sip for you |
+| Give a drink | 4 | One sip for someone else, who drinks it or pays 3 to pour it into the plant |
+| Double up | from 5 | You play for 6 sips instead of 3 |
+| Insurance | depends on the prize | If you lose, you get part of the prize back and the sips go the way you wanted. If you wanted to drink, you get one sip less |
+| Pick the next one | 15 | You pick the next challenge |
 | Taxi | 40 | You leave the game |
 
 ### Bets
@@ -73,7 +73,7 @@ People playing a challenge cannot bet on it. The exception is challenges where e
   <img src="docs/bets-history.png" width="230" alt="Your balance and betting history">
 </p>
 
-### Shady deals (Affari loschi)
+### Shady deals
 
 You can send sbronzi to anyone, for any reason. The app does not check whether they keep their side of the deal.
 
@@ -87,6 +87,14 @@ A siren goes off on every phone once an hour. You have 20 seconds to drink a sip
 - If someone feels unwell, they tell the Boss, who takes them out of the game for free.
 
 The app counts sips. At 15, and again every 10 after that, you cannot buy drinks for yourself for 3 rounds.
+
+## Languages
+
+Choose the language at the top of the first screen. The app starts in the language of your phone, or in English if yours is not available. Each phone keeps its own language, so people in the same room can read the game in different ones.
+
+Whatever is said out loud (secret words, the riddle, the tongue twister) is in the language of the person who created the room, so it is the same for everybody. Challenges written by players stay as they were written.
+
+The translations have not been checked by native speakers yet. To fix one, edit the right column of its file in `lingue/`.
 
 ## Challenge decks
 
@@ -140,7 +148,7 @@ The rules let anyone who knows a room code read and write that room, and let any
 
 After a few minutes the game is at `https://USERNAME.github.io/REPOSITORY/`. The address is case sensitive.
 
-When you change a script, raise the `?v=` number next to it in `index.html`, so phones do not keep the old copy.
+When you change a script, raise the `?v=` number next to it in `index.html` (for the files in `lingue/` the number is in `lingue.js`), so phones do not keep the old copy.
 
 ## How the code is organised
 
@@ -150,6 +158,8 @@ When you change a script, raise the `?v=` number next to it in `index.html`, so 
 | `motore.js` | The rules. One function takes the room state and an action and returns the new state |
 | `mazzi.js` | Deck classes: the deck, the decks saved on the phone, the published decks |
 | `officina.js` | Deck screens and challenge editor |
+| `lingue.js` | Picks the language and translates the texts |
+| `lingue/` | One file per language, with the Italian text on the left and the translation on the right |
 | `bot.js` | Bots for the practice game |
 | `config.js` | Database address |
 | `regole-database.json` | Firebase security rules |
@@ -158,3 +168,5 @@ When you change a script, raise the `?v=` number next to it in `index.html`, so 
 There is no game server. Each phone runs `motore.js` inside a Firebase transaction, so two actions sent at the same moment are applied one after the other.
 
 Prices, prizes and timers are in the constant `V` at the top of `motore.js`. The original challenges are in `MAZZO`, in the same file. Add new ones at the end of that list, because saved decks refer to them by position.
+
+Texts in the code are in Italian and go through `T('...')`. To add a language, copy a file in `lingue/`, translate its right column, and add the language to `NOMI` in `lingue.js`. A text without a translation is shown in Italian.

@@ -4,7 +4,7 @@
    Vetrina   i mazzi pubblicati da tutti, su Firebase */
 (function (G) {
 const M = G.Motore;
-const errore = t => { const e = new Error(t); e.gioco = true; return e };
+const errore = (t, ...v) => { const e = new Error(t); e.gioco = true; e.v = v; return e };
 const nuovoId = () => Math.random().toString(36).slice(2, 10);
 
 class Mazzo {
@@ -27,7 +27,7 @@ class Mazzo {
   dati() { return { id: this.id, nome: this.nome, autore: this.autore, carte: this.carte } }
   valida(carta) { const c = M.pulisci(carta); if (c === null) throw errore('Alla sfida manca il titolo.'); return c }
   prova(carte) {
-    if (carte.length > M.CARTE) throw errore('Un mazzo può avere al massimo ' + M.CARTE + ' sfide.');
+    if (carte.length > M.CARTE) throw errore('Un mazzo può avere al massimo {0} sfide.', M.CARTE);
     if (JSON.stringify(carte).length > M.PESO) throw errore('Il mazzo è troppo pesante, accorcia qualche testo.');
     this.carte = carte;
   }

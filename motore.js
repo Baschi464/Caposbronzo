@@ -11,7 +11,8 @@ const FORMATI = { '1v1': '1 contro 1', '2v2': '2 contro 2', '3v3': '3 contro 3',
    t: 'S' decide il pubblico col bicchierometro, 'O' il risultato è evidente e si scommette.
    asta: tutti i posti si vendono. pres: serve un presentatore. bevi: 1 si beve già giocando, 2 chi perde beve; in entrambi i casi niente sorsi in palio.
    bet: su cosa si scommette. 'chi' vince, 'conta' un numero da raggiungere, 'linee' frasi scritte a mano, 'no' niente.
-   sp: sfida con una parte speciale nell'app. una: ha parole segrete, quindi esce una volta sola. */
+   sp: sfida con una parte speciale nell'app. una: ha parole segrete, quindi esce una volta sola.
+   voce: il titolo si dice ad alta voce, quindi è uguale su tutti i telefoni. */
 const D = '1v1';
 const MAZZO = [
   { f: D, t: 'O', bet: 'conta', unita: 'domande', soglia: 5, linee: [[5, 2], [8, 3]], stima: 1, bevi: 1, nome: 'Chi è più', testo: 'I due si mettono di schiena con un bicchiere in mano e il pubblico fa domande, tipo "chi è più alto?". Chi pensa di essere lui beve un sorso. Se nessuno beve si resta lì finché uno dei due cede.\nQuando bevono insieme la sfida è finita. Se a quel punto hanno superato almeno 5 domande vincono tutti e due, altrimenti perdono tutti e due.' },
@@ -19,7 +20,7 @@ const MAZZO = [
   { f: D, t: 'S', nome: 'La miglior scusa per paccare sesso', testo: 'State per finire a letto con qualcuno e volete tirarvi indietro. Avete una scusa a testa, vince la migliore.' },
   { f: D, t: 'S', nome: 'Roast battle', testo: 'Avete due minuti a testa per insultare l\'altro come si deve. Quando non è il vostro turno state zitti e incassate.' },
   { f: D, t: 'S', nome: 'Chi fischietta meglio', testo: 'Fischiettate una canzone ciascuno. Vince chi ci mette più espressività artistica, anche se stona.' },
-  { f: D, t: 'O', nome: 'Trentatré tigri contro trentatré tigri', testo: 'Lo dite uno alla volta, sempre più veloce. Perde il primo che sbaglia o si inceppa.' },
+  { f: D, t: 'O', voce: 1, nome: 'Trentatré tigri contro trentatré tigri', testo: 'Lo dite uno alla volta, sempre più veloce. Perde il primo che sbaglia o si inceppa.' },
   { f: D, t: 'S', asta: 1, nome: 'Chi rutta più forte', testo: 'Un rutto a testa e vince il più forte.' },
   { f: D, t: 'S', nome: 'Ministro dell\'alcol e delle droghe', testo: 'Siete candidati a ministro dell\'alcol e delle droghe. Fate un comizio a testa per convincere il popolo, che poi vi vota col bicchierometro.' },
   { f: '2v2', t: 'S', nome: 'Il wingman', testo: 'Siete in un bar tranquillo e la vostra crush sta bevendo un caffè con un amico o un\'amica dello stesso sesso. In ogni coppia uno ci prova e l\'altro gli fa da wingman. Vince la strategia di approccio migliore.\nIl Boss sceglie dal pubblico chi fa la crush e chi l\'amico. Va una coppia alla volta.' },
@@ -43,7 +44,7 @@ MAZZO.forEach(c => { if (c.sp === 'parole') c.testo = 'In ogni squadra uno indov
 const squadreDi = f => /^\d$/.test(f) ? +f : 2, unoPerUno = c => c.f === '1v1' || /^\d$/.test(c.f), tuttiGiocano = c => c.f === 'meta' || c.f === 'mf';
 function completa(c, id) { const n = squadreDi(c.f), k = { '1v1': 2, '2v2': 4, '3v3': 6, '4v4': 8, meta: 6, mf: 4 }[c.f] || n;
   return { bet: c.t === 'O' ? 'chi' : 'no', ...c, id, n, k, min: k + (c.t === 'S' ? 2 : c.pres ? 1 : 0), una: c.sp === 'parole' || c.sp === 'mimo' } }
-MAZZO.forEach((c, i) => MAZZO[i] = completa(c, i));
+MAZZO.forEach((c, i) => MAZZO[i] = { ...completa(c, i), orig: 1 }); // orig: i testi si traducono
 /* Controlla una carta che arriva da fuori (editor, mazzo scaricato) e tiene solo le voci che conosce.
    Un numero indica una sfida originale. Restituisce null se la carta non si può usare. */
 function pulisci(x) {
@@ -73,7 +74,7 @@ const LIVELLI = [
   { da: 0, nome: 'Asciutto', msg: 'Sei un po\' ridicolo.' }, { da: 5, nome: 'Allegro', msg: 'Brillo check.' },
   { da: 10, nome: 'Brillo', msg: 'Le tue offerte all\'asta iniziano a preoccuparci.' }, { da: 15, nome: 'Basta così', msg: 'Bevuta sospesa, per un po\' vai di acqua.' }];
 const livello = s => LIVELLI.reduce((a, l, i) => s >= l.da ? i : a, 0);
-const stop = m => { const e = new Error(m); e.gioco = true; throw e };
+const stop = (m, ...v) => { const e = new Error(m); e.gioco = true; e.v = v; throw e };
 const caso = a => a[Math.floor(Math.random() * a.length)];
 const mescola = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
 const pesato = (a, w) => { let x = Math.random() * w.reduce((p, q) => p + q, 0); for (let i = 0; i < a.length; i++) if ((x -= w[i]) < 0) return a[i]; return a[a.length - 1] };
@@ -83,7 +84,7 @@ const impegnato = (s, id) => inSfida(s, id) || (!!s.r && s.r.pres === id);
 const squadraDi = (r, id) => r.sq.findIndex(t => t.includes(id));
 // quote: ogni linea parte dalla sua quota base e scende con le puntate, mentre le altre salgono
 const quote = r => { const n = Math.max(2, r.p.length), P = r.p.reduce((a, x) => a + x, 0), b = r.base; return r.p.map((x, i) => Math.max(1.05, b[i] / n * (P + n * V.K) / (x + V.K))) };
-const sbr = x => x + (x === 1 ? ' sbronzo' : ' sbronzi'), srs = x => x + (x === 1 ? ' sorso' : ' sorsi');
+const sbr = x => ({ n: 'sbronzo', x });
 const aperto = s => !!s.r && ['asta', 'pronti', 'gioco', 'voto'].includes(s.r.fase);
 const conPosta = (s, r, p) => !!r.sorsi && !esente(s, p);
 const assicura = (s, r, p) => { const d = r.vince - r.partecipa; return { prezzo: Math.max(1, Math.ceil(d * .3)) + (conPosta(s, r, p) ? (r.rad[p.id] ? V.assDoppi : V.assSorsi) : 0), rimborso: Math.max(1, Math.floor(d * .7)) } };
@@ -99,6 +100,7 @@ function riduci(s0, z, ora) {
     const s = { v: 2, codice: z.codice, boss: z.id, mf: !!z.mf, g: {}, n: 0, r: null, cassa: 0, off: [], ev: [], k: 1, usate: [], ts: ora };
     if (z.mazzo) { const l = (Array.isArray(z.mazzo.carte) ? z.mazzo.carte : []).map(pulisci).filter(x => x !== null).slice(0, 60); if (!l.length) stop('Il mazzo è vuoto.');
       if (JSON.stringify(l).length > 24000) stop('Il mazzo è troppo pesante, togli qualche sfida.'); s.mazzo = l; s.mn = String(z.mazzo.nome || '').slice(0, 30) }
+    s.lin = String(z.lin || 'it').slice(0, 2); // lingua delle parole da indovinare, uguale per tutti
     entra(s, z); return s;
   }
   if (!s0) stop('Questa stanza non esiste.');
@@ -113,7 +115,7 @@ function riduci(s0, z, ora) {
   // spese e premi passano dalla cassa nascosta
   const spendi = (g, x) => { if (g.c < x) stop('Non hai abbastanza sbronzi.'); g.c -= x; s.cassa += x };
   const incassa = (g, x) => { g.c += x; s.cassa = Math.max(0, s.cassa - x) };
-  const avvisa = (a, testo, tipo) => { s.ev.push({ k: s.k++, a, testo, tipo: tipo || 'info' }); s.ev = s.ev.slice(-60) };
+  const avvisa = (a, testo, tipo, ...v) => { s.ev.push({ k: s.k++, a, testo, tipo: tipo || 'info', v }); s.ev = s.ev.slice(-60) };
   const beve = (g, n) => { const l = livello(g.s); g.s += n; const m = livello(g.s);
     if (m > l) avvisa(g.id, LIVELLI[m].msg, 'livello');
     if (g.s >= 15 && Math.floor((g.s - 5) / 10) > Math.floor((g.s - n - 5) / 10)) { g.pausa = s.n + V.pausa; if (m === l) avvisa(g.id, LIVELLI[3].msg, 'livello') } };
@@ -126,7 +128,7 @@ function riduci(s0, z, ora) {
 
     case 'prossima': {
       sonoBoss(); if (aperto(s)) stop('Prima finite la sfida in corso.');
-      if (dentro(s).length < V.minimo) stop('Servono almeno ' + V.minimo + ' giocatori.');
+      if (dentro(s).length < V.minimo) stop('Servono almeno {0} giocatori.', V.minimo);
       const c0 = r && mazzo(s)[r.c]; let ok = adatte(s), c = s.scelta && ok.find(x => x.id === s.scelta.c);
       if (!c) { if (!ok.length) stop('Nel mazzo non ci sono altre sfide adatte a quanti siete.');
         let nuove = ok.filter(x => !s.usate.includes(x.id));
@@ -168,7 +170,7 @@ function riduci(s0, z, ora) {
       if (r.pres === z.id) stop('Il presentatore non scommette.'); if (!(z.sq in r.p)) stop('Scegli su chi puntare.');
       if (inSfida(s, z.id)) { if (!tuttiGiocano(c) || c.bet !== 'chi') stop('Chi gioca non scommette.'); if (squadraDi(r, z.id) !== z.sq) stop('Puoi puntare solo sulla tua squadra.') }
       const gia = r.punt.filter(x => x.id === z.id).reduce((a, x) => a + x.x, 0); intero(z.x);
-      if (gia + z.x > V.puntataMax) stop('Massimo ' + V.puntataMax + ' sbronzi a sfida.');
+      if (gia + z.x > V.puntataMax) stop('Massimo {0} sbronzi a sfida.', V.puntataMax);
       const o = cent(quote(r)[z.sq]); if (z.q !== undefined && Math.abs(z.q - o) > .001) stop('La quota è appena cambiata, ricontrolla.');
       spendi(p, z.x); r.punt.push({ id: z.id, sq: z.sq, x: z.x, o }); r.p[z.sq] += z.x; break;
     }
@@ -195,7 +197,7 @@ function riduci(s0, z, ora) {
     case 'scambio': attivo(); fase('gioco'); if (c.sp !== 'peppa' || !inSfida(s, z.id) || !inSfida(s, z.a) || z.a === z.id) stop('Questo scambio non si può fare.');
       if (r.sc.some(x => x.da === z.id)) stop('Prima aspetta che ti risponda.'); r.sc.push({ k: s.k++, da: z.id, a: z.a }); break;
     case 'accetta': { attivo(); fase('gioco'); const o = (r.sc || []).find(x => x.k === z.k && x.a === z.id); if (!o) return s0; r.sc = r.sc.filter(x => x !== o);
-      if (z.x) { const t = r.carte[o.da]; r.carte[o.da] = r.carte[z.id]; r.carte[z.id] = t; avvisa(o.da, p.nome + ' ha accettato, guarda che carta ti è arrivata.') } else avvisa(o.da, p.nome + ' si tiene la sua carta.'); break }
+      if (z.x) { const t = r.carte[o.da]; r.carte[o.da] = r.carte[z.id]; r.carte[z.id] = t; avvisa(o.da, '{0} ha accettato, guarda che carta ti è arrivata.', '', p.nome) } else avvisa(o.da, '{0} si tiene la sua carta.', '', p.nome); break }
     case 'scopri': sonoBoss(); fase('gioco'); if (c.sp !== 'peppa') stop('Adesso non si può.'); risolvi([0, 1, 2, 3].filter(i => r.carte[r.sq[i][0]] !== 'Peppa')); break;
     // Reazione a catena
     case 'tempo': conduce(); fase('gioco'); if (c.sp !== 'parole' || r.fineT) stop('Adesso non si può.'); r.inT = ora; r.fineT = ora + V.tempoParole; break;
@@ -234,16 +236,16 @@ function riduci(s0, z, ora) {
       s.off.push({ k: s.k++, da: z.id, a: z.a, n: 1 }); break;
     case 'rispondi': {
       attivo(); const o = s.off.find(x => x.k === z.k && x.a === z.id); if (!o) return s0; s.off = s.off.filter(x => x !== o);
-      if (z.x) { beve(p, o.n); if (o.da) avvisa(o.da, p.nome + ' ha bevuto il tuo sorso.') }
-      else { const x = rifiuto(s, p, o); if (x) spendi(p, x); if (o.da) avvisa(o.da, p.nome + ' ha versato il tuo sorso nella pianta.') } break;
+      if (z.x) { beve(p, o.n); if (o.da) avvisa(o.da, '{0} ha bevuto il tuo sorso.', '', p.nome) }
+      else { const x = rifiuto(s, p, o); if (x) spendi(p, x); if (o.da) avvisa(o.da, '{0} ha versato il tuo sorso nella pianta.', '', p.nome) } break;
     }
     case 'bonifico': attivo(); if (!q || !q.dentro || z.a === z.id) stop('Scegli un altro giocatore.'); intero(z.x); if (p.c < z.x) stop('Non hai abbastanza sbronzi.');
-      p.c -= z.x; q.c += z.x; avvisa(q.id, p.nome + ' ti ha fatto un bonifico di ' + sbr(z.x) + '.', 'soldi'); avvisa(p.id, 'Bonifico di ' + sbr(z.x) + ' a ' + q.nome + '.', 'inviato'); break;
+      p.c -= z.x; q.c += z.x; avvisa(q.id, '{0} ti ha fatto un bonifico di {1}.', 'soldi', p.nome, sbr(z.x)); avvisa(p.id, 'Bonifico di {0} a {1}.', 'inviato', sbr(z.x), q.nome); break;
     case 'scegli': attivo(); if (s.scelta) stop('La prossima sfida è già stata scelta.'); if (!adatte(s).some(c => c.id === z.c)) stop('Siete nel numero sbagliato per questa sfida.');
       spendi(p, V.scelta); s.scelta = { id: z.id, c: z.c }; break;
     case 'taxi': attivo(); if (aperto(s) && impegnato(s, z.id)) stop('Finisci prima la tua sfida.'); spendi(p, V.taxi); esce(p); break;
 
-    case 'sbronzi': sonoBoss(); if (!q || !Number.isInteger(z.x)) stop('Questa cifra non va bene.'); q.c = Math.max(0, q.c + z.x); avvisa(q.id, 'Il Boss ti ha corretto gli sbronzi: ' + (z.x > 0 ? '+' : '') + z.x + '.'); break;
+    case 'sbronzi': sonoBoss(); if (!q || !Number.isInteger(z.x)) stop('Questa cifra non va bene.'); q.c = Math.max(0, q.c + z.x); avvisa(q.id, 'Il Boss ti ha corretto gli sbronzi: {0}.', '', (z.x > 0 ? '+' : '') + z.x); break;
     case 'sorsi': sonoBoss(); if (!q || !Number.isInteger(z.x)) stop('Questa cifra non va bene.'); q.s = Math.max(0, q.s + z.x); break;
     case 'espelli': sonoBoss(); if (!q || !q.dentro) stop('Non è in partita.'); if (z.a === z.id) stop('Prima fai Boss qualcun altro.');
       if (aperto(s) && impegnato(s, z.a)) annulla(); esce(q); break;
@@ -256,12 +258,12 @@ function riduci(s0, z, ora) {
     const ok = s.sir.ok || {}, male = s.sir.chi.map(i => s.g[i]).filter(g => g.dentro && !ok[g.id] && !esente(s, g));
     male.forEach(g => { const x = Math.min(g.c, V.multa); if (x) spendi(g, x); g.multa = x });
     dentro(s).forEach(g => { const io = male.includes(g), altri = male.filter(x => x !== g).map(x => x.nome);
-      avvisa(g.id, io ? 'Non hai fatto in tempo, hai perso ' + sbr(g.multa) + '.' : altri.length ? 'Sell off finito. Multati: ' + altri.join(', ') + '.' : 'Sell off finito, vi siete salvati tutti.') });
+      avvisa(g.id, io ? 'Non hai fatto in tempo, hai perso {0}.' : altri.length ? 'Sell off finito. Multati: {0}.' : 'Sell off finito, vi siete salvati tutti.', '', io ? sbr(g.multa) : altri.join(', ')) });
     male.forEach(g => delete g.multa); delete s.sir;
   }
   function chiudiAsta() {
     const off = Object.keys(r.offerte).filter(i => r.offerte[i] > 0 && s.g[i] && s.g[i].dentro && s.g[i].c >= r.offerte[i]).map(i => [r.offerte[i], Math.random(), i]).sort((a, b) => b[0] - a[0] || b[1] - a[1]).slice(0, r.vendita);
-    off.forEach(([x, , i]) => { spendi(s.g[i], x); r.pagati[i] = x; avvisa(i, 'Hai preso il biglietto per ' + sbr(x) + ', giochi tu.') });
+    off.forEach(([x, , i]) => { spendi(s.g[i], x); r.pagati[i] = x; avvisa(i, 'Hai preso il biglietto per {0}, giochi tu.', '', sbr(x)) });
     let x = off.map(o => o[2]); const altri = n => chiama(s, dentro(s).map(g => g.id).filter(i => !x.includes(i)), n);
     if (x.length < r.vendita) x = x.concat(altri(r.vendita - x.length));
     if (c.pres) r.pres = altri(1)[0] || '';
@@ -319,8 +321,8 @@ function dividi(r, c, ids) { const m = mescola(ids), n = c.n, h = m.length / n; 
 function prepara(s, r, c) { const n = r.sq.flat().length + (r.pres ? 1 : 0), w = c.bet === 'conta' ? r.sq.flat().length : c.sp === 'peppa' ? 3 : Math.max(...r.sq.map(t => t.length));
   const u = V.quotaCassa * s.cassa / (n + 4 * w); r.partecipa = V.partecipa; r.vince = Math.max(V.vinciMin, Math.min(V.vinciMax, Math.round(5 * u)));
   r.base = c.bet === 'no' ? [] : c.linee ? c.linee.map(l => l[1]) : r.sq.map((_, i) => c.q ? c.q[i] : r.sq.length); r.p = r.base.map(() => 0) }
-// nomi da mostrare: la squadra, e ciò su cui si può puntare
-const squadra = (s, r, i) => { const c = mazzo(s)[r.c]; return unoPerUno(c) ? (s.g[r.sq[i][0]] || {}).nome || '' : (c.f === 'mf' ? ['Maschi', 'Femmine'] : ['Rossi', 'Bianchi'])[i] };
-const linea = (s, r, i) => { const c = mazzo(s)[r.c]; return c.bet === 'conta' ? 'Almeno ' + c.linee[i][0] + ' ' + c.unita : c.bet === 'linee' ? c.linee[i][0] : squadra(s, r, i) };
-G.Motore = { mazzo, completa, pulisci, squadra, linea, unoPerUno, squadreDi, PESO: 24000, CARTE: 60, V, FORMATI, MAZZO, LIVELLI, livello, quote, cent, dentro, inSfida, impegnato, squadraDi, tuttiGiocano, conPosta, aperto, adatte, assicura, raddoppio, sorsi, rifiuto, esente, srs, riduci };
+// nomi da mostrare: la squadra, e ciò su cui si può puntare. Un elenco è un testo da tradurre, una stringa no
+const squadra = (s, r, i) => { const c = mazzo(s)[r.c]; return unoPerUno(c) ? (s.g[r.sq[i][0]] || {}).nome || '' : [(c.f === 'mf' ? ['Maschi', 'Femmine'] : ['Rossi', 'Bianchi'])[i]] };
+const linea = (s, r, i) => { const c = mazzo(s)[r.c]; return c.bet === 'conta' ? ['Almeno {0} {1}', c.linee[i][0], c.orig ? [c.unita] : c.unita] : c.bet === 'linee' ? c.linee[i][0] : squadra(s, r, i) };
+G.Motore = { mazzo, completa, pulisci, squadra, linea, unoPerUno, squadreDi, PESO: 24000, CARTE: 60, V, FORMATI, MAZZO, LIVELLI, livello, quote, cent, dentro, inSfida, impegnato, squadraDi, tuttiGiocano, conPosta, aperto, adatte, assicura, raddoppio, sorsi, rifiuto, esente, riduci };
 })(typeof window === 'undefined' ? globalThis : window);
