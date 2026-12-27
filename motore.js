@@ -2,7 +2,7 @@
    riduci(stato, azione, adesso) restituisce un nuovo stato, oppure lancia un errore con un testo da mostrare.
    Non tocca la pagina né la rete: ogni telefono lo esegue dentro una transazione. */
 (function (G) {
-const V = { inizio: 20, partecipa: 2, vinciMin: 7, vinciMax: 13, voto: 1, sorso: 2, rifiuto: 2, scelta: 15, taxi: 40, raddoppio: 3,
+const V = { inizio: 20, partecipa: 2, vinciMin: 7, vinciMax: 13, voto: 1, sorso: 4, rifiuto: 3, scelta: 15, taxi: 40, raddoppio: 5, assSorsi: 4, assDoppi: 8,
   posta: 3, puntataMax: 10, K: 10, cassa: 25, quotaCassa: .2, spinta: .4, tempoAsta: 25000, tempoVoto: 40000, tempoParole: 120000, minimo: 4, pausa: 3,
   ora: 3600000, sirena: 20000, tolleranza: 1500, multa: 10 };
 const FORMATI = { '1v1': '1 contro 1', '2v2': '2 contro 2', '3v3': '3 contro 3', '4': 'Tutti contro tutti', meta: 'Metà contro metà', mf: 'Maschi contro femmine' };
@@ -56,8 +56,8 @@ const cent = x => Math.round(x * 100) / 100;
 const aperto = s => !!s.r && ['asta', 'pronti', 'gioco', 'voto'].includes(s.r.fase);
 const tuttiGiocano = c => c.f === 'meta' || c.f === 'mf';
 const conPosta = (s, r, p) => !!r.sorsi && !esente(s, p);
-const assicura = (s, r, p) => { const d = r.vince - r.partecipa; return { prezzo: Math.max(1, Math.ceil(d * .3)) + (conPosta(s, r, p) ? (r.rad[p.id] ? 4 : 2) : 0), rimborso: Math.max(1, Math.floor(d * .7)) } };
-const raddoppio = (r, p) => V.raddoppio + (r.ass[p.id] !== undefined ? 2 : 0);
+const assicura = (s, r, p) => { const d = r.vince - r.partecipa; return { prezzo: Math.max(1, Math.ceil(d * .3)) + (conPosta(s, r, p) ? (r.rad[p.id] ? V.assDoppi : V.assSorsi) : 0), rimborso: Math.max(1, Math.floor(d * .7)) } };
+const raddoppio = (r, p) => V.raddoppio + (r.ass[p.id] !== undefined ? V.assDoppi - V.assSorsi : 0);
 // sorsi: chi vince ottiene ciò che ha scelto, chi perde il contrario. L'assicurazione salva la scelta, ma chi voleva bere ne perde uno.
 const sorsi = (r, id, vinto) => { const n = V.posta * (r.rad[id] !== undefined ? 2 : 1), v = !!r.vuole[id], a = r.ass[id] !== undefined; return vinto ? (v ? n : 0) : a ? (v ? n - 1 : 0) : v ? 0 : n };
 const adatte = s => { const n = dentro(s).length, m = dentro(s).filter(p => p.sesso === 'm').length, f = dentro(s).filter(p => p.sesso === 'f').length;
@@ -65,11 +65,12 @@ const adatte = s => { const n = dentro(s).length, m = dentro(s).filter(p => p.se
 
 function riduci(s0, z, ora) {
   if (z.t === 'crea') {
-    if (s0 && s0.ts > ora - 864e5 && Object.keys(s0.g).length) stop('Questo codice è già preso, riprova.');
+    if (s0 && !s0.finita && s0.ts > ora - 864e5 && Object.keys(s0.g).length) stop('Questo codice è già preso, riprova.');
     const s = { v: 2, codice: z.codice, boss: z.id, mf: !!z.mf, g: {}, n: 0, r: null, cassa: 0, off: [], ev: [], k: 1, usate: [], ts: ora };
     entra(s, z); return s;
   }
   if (!s0) stop('Questa stanza non esiste.');
+  if (s0.finita) stop('La partita è finita.');
   const s = JSON.parse(JSON.stringify(s0)); s.ts = ora;
   const p = s.g[z.id], r = s.r, q = s.g[z.a], c = r && MAZZO[r.c];
   const sonoBoss = () => { if (s.boss !== z.id) stop('Solo il Boss può farlo.') };
@@ -101,7 +102,7 @@ function riduci(s0, z, ora) {
         const diverse = r ? nuove.filter(x => x.f !== MAZZO[r.c].f) : nuove; c = caso(diverse.length ? diverse : nuove) }
       if (!s.usate.includes(c.id)) s.usate.push(c.id);
       const chi = s.scelta && s.scelta.c === c.id ? s.scelta.id : ''; if (s.scelta && !chi) { const g = s.g[s.scelta.id]; if (g) { incassa(g, V.scelta); avvisa(g.id, 'La sfida che avevi scelto non si può fare, quindi ti ridiamo gli sbronzi.') } }
-      delete s.scelta; s.n++; if (!s.inizio) { s.inizio = ora; s.ore = 0 }
+      delete s.scelta; s.n++; dentro(s).forEach(g => g.h = (g.h || []).concat([[g.c, g.net]]).slice(-60)); if (!s.inizio) { s.inizio = ora; s.ore = 0 }
       const n = { fase: 'pronti', c: c.id, chi, sq: [], pres: '', p: [], base: [], punt: [], voti: {}, offerte: {}, pagati: {}, ass: {}, rad: {}, vuole: {}, sorsi: !c.bevi };
       const ids = dentro(s).map(g => g.id); s.r = n;
       if (c.asta) { n.fase = 'asta'; n.vendita = c.k; n.fine = ora + V.tempoAsta }
@@ -179,6 +180,7 @@ function riduci(s0, z, ora) {
     case 'vince': sonoBoss(); if (!r || r.fase !== 'gioco' || c.t !== 'O' || c.sp === 'piu' || c.sp === 'peppa' || !r.sq[z.sq]) stop('Adesso non si può.'); risolvi([z.sq]); break;
     case 'correggi': sonoBoss(); if (!r || r.fase !== 'fine' || c.sp === 'piu' || c.sp === 'peppa' || !r.sq[z.sq]) stop('Non c\'è un risultato da correggere.'); storna(); delete r.bic; risolvi([z.sq]); break;
     case 'annulla': sonoBoss(); if (!r || !(aperto(s) || r.fase === 'fine')) stop('Non c\'è niente da annullare.'); annulla(); break;
+    case 'finisci': sonoBoss(); if (aperto(s)) annulla(); s.off = []; delete s.sir; delete s.scelta; s.finita = ora; break;
     case 'salta': sonoBoss(); if (!aperto(s)) stop('Non c\'è una sfida da saltare.'); annulla(); return riduci(s, { t: 'prossima', id: z.id }, ora);
 
     // sell off di mercato: allo scoccare di ogni ora dall'inizio. "forza" serve solo alla prova contro i bot.
@@ -249,9 +251,12 @@ function riduci(s0, z, ora) {
     if (r.pres) { dai(r.pres, r.partecipa); st(r.pres, 'g', 1) }
     const pari = c.sp !== 'piu' && c.sp !== 'peppa' && v.length === r.sq.length;
     const linee = c.sp === 'piu' ? [r.dom >= 5, r.dom >= 8] : r.sq.map((t, i) => c.sp === 'peppa' ? !v.includes(i) : v.includes(i));
-    r.punt.forEach(b => { b.esito = pari ? b.x : linee[b.sq] ? Math.round(b.x * b.o) : 0; if (b.esito) dai(b.id, b.esito); st(b.id, 'sco', 1); st(b.id, 'net', b.esito - b.x) });
+    r.punt.forEach(b => { b.esito = pari ? b.x : linee[b.sq] ? Math.round(b.x * b.o) : 0; if (b.esito) dai(b.id, b.esito); st(b.id, 'sco', 1); st(b.id, 'net', b.esito - b.x);
+      const g = s.g[b.id]; if (g) g.b = (g.b || []).concat([[s.n, r.c, su(b.sq), b.x, b.o, b.esito]]).slice(-30) });
   }
-  function storna() { Object.entries(r.delta || {}).forEach(([i, x]) => { const g = s.g[i]; if (g) { const y = Math.min(g.c, x); g.c -= y; s.cassa += y } });
+  // il nome di ciò su cui si è puntato, da tenere nella lista delle scommesse
+  function su(i) { return c.sp === 'piu' ? ['Almeno 5 domande', 'Almeno 8 domande'][i] : c.f === '1v1' || c.f === '4' ? (s.g[r.sq[i][0]] || {}).nome || '' : (c.f === 'mf' ? ['Maschi', 'Femmine'] : ['Rossi', 'Bianchi'])[i] }
+  function storna() { Object.values(s.g).forEach(g => { if (g.b) g.b = g.b.filter(x => x[0] !== s.n) }); Object.entries(r.delta || {}).forEach(([i, x]) => { const g = s.g[i]; if (g) { const y = Math.min(g.c, x); g.c -= y; s.cassa += y } });
     (r.st || []).forEach(([i, k, x]) => { if (s.g[i]) s.g[i][k] -= x }); if (c.sp === 'piu') Object.entries(r.bev || {}).forEach(([i, x]) => { if (s.g[i]) s.g[i].s = Math.max(0, s.g[i].s - x) });
     s.off = s.off.filter(o => o.sf !== s.n); r.delta = {}; r.st = []; r.bev = {} }
   // toglie a un giocatore tutto ciò che ha speso in questa sfida e glielo ridà
