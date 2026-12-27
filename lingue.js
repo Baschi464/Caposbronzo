@@ -14,7 +14,7 @@ G.N = (n, x) => quanti(attuale, n, x);
 G.Lingue = { NOMI, testi, TL, get attuale() { return attuale },
   // la lingua del telefono, se c'è, altrimenti inglese
   predefinita() { for (const x of (G.navigator && (navigator.languages || [navigator.language])) || []) { const l = String(x).slice(0, 2).toLowerCase(); if (NOMI[l]) return l } return 'en' },
-  carica(l) { if (testi[l] || !NOMI[l]) return Promise.resolve(); return new Promise(k => { const s = document.createElement('script'); s.src = 'lingue/' + l + '.js?v=4'; s.onload = s.onerror = () => k(); document.head.append(s) }) },
+  carica(l) { if (testi[l] || !NOMI[l]) return Promise.resolve(); return new Promise(k => { const s = document.createElement('script'); s.src = 'lingue/' + l + '.js?v=5'; s.onload = s.onerror = () => k(); document.head.append(s) }) },
   async usa(l) { await this.carica(l); if (testi[l]) { attuale = l; document.documentElement.lang = l } },
   decimali: x => attuale === 'en' || attuale === 'ja' ? x.toFixed(2) : x.toFixed(2).replace('.', ',') };
 })(typeof window === 'undefined' ? globalThis : window);

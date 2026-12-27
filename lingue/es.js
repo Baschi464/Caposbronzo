@@ -560,5 +560,16 @@ Lingue.testi.es = {
   "Asso": "As",
   "Cavallo": "Caballo",
   "Re": "Rey",
-  "Originale": "Original"
+  "Originale": "Original",
+  "Torna nella stanza {0}": "Volver a la sala {0}",
+  "Installa": "Instalar",
+  "Installa adesso": "Instalar ahora",
+  "Caposbronzo sul telefono": "Caposbronzo en tu móvil",
+  "Avrà la sua icona e resterà tra le app aperte.": "Tendrá su icono y se quedará entre las apps abiertas.",
+  "Tocca Condividi, il quadrato con la freccia in su. Se non lo vedi, apri prima il menu con i tre puntini.": "Toca Compartir, el cuadrado con la flecha hacia arriba. Si no lo ves, abre antes el menú de los tres puntos.",
+  "Scegli \"Aggiungi alla schermata Home\".": "Elige \"Añadir a pantalla de inicio\".",
+  "Apri il menu del browser, di solito i tre puntini.": "Abre el menú del navegador, normalmente los tres puntos.",
+  "Scegli \"Installa app\" o \"Aggiungi a schermata Home\".": "Elige \"Instalar aplicación\" o \"Añadir a pantalla de inicio\".",
+  "Poi apri il gioco dalla nuova icona. Se sei già in una stanza, scrivi il codice e lo stesso nome, e tocca \"Sì, sono io\".": "Luego abre el juego desde el nuevo icono. Si ya estás en una sala, escribe el código y el mismo nombre, y toca \"Sí, soy yo\".",
+  "Se il gioco sparisce quando esci, copia il link e aprilo in Safari o Chrome.": "Si el juego desaparece al salir, copia el enlace y ábrelo en Safari o Chrome."
 };

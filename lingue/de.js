@@ -560,5 +560,16 @@ Lingue.testi.de = {
   "Asso": "Ass",
   "Cavallo": "Bube",
   "Re": "König",
-  "Originale": "Original"
+  "Originale": "Original",
+  "Torna nella stanza {0}": "Zurück in Raum {0}",
+  "Installa": "Installieren",
+  "Installa adesso": "Jetzt installieren",
+  "Caposbronzo sul telefono": "Caposbronzo auf deinem Handy",
+  "Avrà la sua icona e resterà tra le app aperte.": "Es bekommt ein eigenes Symbol und bleibt bei den offenen Apps.",
+  "Tocca Condividi, il quadrato con la freccia in su. Se non lo vedi, apri prima il menu con i tre puntini.": "Tippe auf Teilen, das Quadrat mit dem Pfeil nach oben. Wenn du es nicht siehst, öffne erst das Menü mit den drei Punkten.",
+  "Scegli \"Aggiungi alla schermata Home\".": "Wähle \"Zum Home-Bildschirm\".",
+  "Apri il menu del browser, di solito i tre puntini.": "Öffne das Browsermenü, meistens die drei Punkte.",
+  "Scegli \"Installa app\" o \"Aggiungi a schermata Home\".": "Wähle \"App installieren\" oder \"Zum Startbildschirm hinzufügen\".",
+  "Poi apri il gioco dalla nuova icona. Se sei già in una stanza, scrivi il codice e lo stesso nome, e tocca \"Sì, sono io\".": "Öffne das Spiel dann über das neue Symbol. Wenn du schon in einem Raum bist, gib den Code und denselben Namen ein und tippe auf \"Ja, das bin ich\".",
+  "Se il gioco sparisce quando esci, copia il link e aprilo in Safari o Chrome.": "Wenn das Spiel beim Verlassen verschwindet, kopiere den Link und öffne ihn in Safari oder Chrome."
 };

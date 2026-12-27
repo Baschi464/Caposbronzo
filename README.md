@@ -30,6 +30,12 @@ To look around on your own first, tap **Try it against bots**. The **Rules** but
 
 Keep the app open and the volume up, because a locked phone does not play the hourly siren.
 
+### Install it on your phone
+
+Tap **Install** on the first screen and follow the steps for iPhone or Android. The game gets its own icon and its own place among your open apps.
+
+If you leave and the game closes, open it again and tap **Back to room**. On iPhone the icon does not share data with Safari, so the first time you type the room code and the same name, then tap **Yes, it's me**.
+
 ## Rules
 
 You win challenges to earn sbronzi, then spend them however you like. Nobody wins the game, and it ends when the Boss closes it.
@@ -163,6 +169,7 @@ When you change a script, raise the `?v=` number next to it in `index.html` (for
 | `bot.js` | Bots for the practice game |
 | `config.js` | Database address |
 | `regole-database.json` | Firebase security rules |
+| `manifest.webmanifest`, `icone/` | Name and icons of the installed app |
 | `lib/` | Firebase and QR code libraries |
 
 There is no game server. Each phone runs `motore.js` inside a Firebase transaction, so two actions sent at the same moment are applied one after the other.

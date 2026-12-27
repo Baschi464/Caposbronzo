@@ -560,5 +560,16 @@ Lingue.testi.ja = {
   "Asso": "エース",
   "Cavallo": "ナイト",
   "Re": "キング",
-  "Originale": "オリジナル"
+  "Originale": "オリジナル",
+  "Torna nella stanza {0}": "部屋 {0} に戻る",
+  "Installa": "インストール",
+  "Installa adesso": "今すぐインストール",
+  "Caposbronzo sul telefono": "スマホにCaposbronzoを",
+  "Avrà la sua icona e resterà tra le app aperte.": "専用のアイコンができ、起動中のアプリに残ります。",
+  "Tocca Condividi, il quadrato con la freccia in su. Se non lo vedi, apri prima il menu con i tre puntini.": "共有（上矢印のついた四角）をタップします。見えないときは、先に「…」のメニューを開いてください。",
+  "Scegli \"Aggiungi alla schermata Home\".": "「ホーム画面に追加」を選びます。",
+  "Apri il menu del browser, di solito i tre puntini.": "ブラウザのメニュー（たいてい「⋮」）を開きます。",
+  "Scegli \"Installa app\" o \"Aggiungi a schermata Home\".": "「アプリをインストール」か「ホーム画面に追加」を選びます。",
+  "Poi apri il gioco dalla nuova icona. Se sei già in una stanza, scrivi il codice e lo stesso nome, e tocca \"Sì, sono io\".": "そのあと新しいアイコンからゲームを開きます。すでに部屋にいる場合は、コードと同じ名前を入れて「はい、私です」をタップしてください。",
+  "Se il gioco sparisce quando esci, copia il link e aprilo in Safari o Chrome.": "離れるとゲームが消えてしまう場合は、リンクをコピーしてSafariかChromeで開いてください。"
 };

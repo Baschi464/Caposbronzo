@@ -560,5 +560,16 @@ Lingue.testi.en = {
   "Asso": "Ace",
   "Cavallo": "Knight",
   "Re": "King",
-  "Originale": "Original"
+  "Originale": "Original",
+  "Torna nella stanza {0}": "Back to room {0}",
+  "Installa": "Install",
+  "Installa adesso": "Install now",
+  "Caposbronzo sul telefono": "Caposbronzo on your phone",
+  "Avrà la sua icona e resterà tra le app aperte.": "It gets its own icon and stays among your open apps.",
+  "Tocca Condividi, il quadrato con la freccia in su. Se non lo vedi, apri prima il menu con i tre puntini.": "Tap Share, the square with the up arrow. If you don't see it, open the three-dot menu first.",
+  "Scegli \"Aggiungi alla schermata Home\".": "Choose \"Add to Home Screen\".",
+  "Apri il menu del browser, di solito i tre puntini.": "Open the browser menu, usually the three dots.",
+  "Scegli \"Installa app\" o \"Aggiungi a schermata Home\".": "Choose \"Install app\" or \"Add to Home screen\".",
+  "Poi apri il gioco dalla nuova icona. Se sei già in una stanza, scrivi il codice e lo stesso nome, e tocca \"Sì, sono io\".": "Then open the game from the new icon. If you're already in a room, type the code and the same name, and tap \"Yes, it's me\".",
+  "Se il gioco sparisce quando esci, copia il link e aprilo in Safari o Chrome.": "If the game disappears when you leave it, copy the link and open it in Safari or Chrome."
 };

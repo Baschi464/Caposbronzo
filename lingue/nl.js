@@ -560,5 +560,16 @@ Lingue.testi.nl = {
   "Asso": "Aas",
   "Cavallo": "Boer",
   "Re": "Heer",
-  "Originale": "Origineel"
+  "Originale": "Origineel",
+  "Torna nella stanza {0}": "Terug naar kamer {0}",
+  "Installa": "Installeren",
+  "Installa adesso": "Nu installeren",
+  "Caposbronzo sul telefono": "Caposbronzo op je telefoon",
+  "Avrà la sua icona e resterà tra le app aperte.": "Het krijgt een eigen icoon en blijft tussen je open apps staan.",
+  "Tocca Condividi, il quadrato con la freccia in su. Se non lo vedi, apri prima il menu con i tre puntini.": "Tik op Deel, het vierkant met de pijl omhoog. Zie je het niet, open dan eerst het menu met de drie puntjes.",
+  "Scegli \"Aggiungi alla schermata Home\".": "Kies \"Zet op beginscherm\".",
+  "Apri il menu del browser, di solito i tre puntini.": "Open het browsermenu, meestal de drie puntjes.",
+  "Scegli \"Installa app\" o \"Aggiungi a schermata Home\".": "Kies \"App installeren\" of \"Toevoegen aan startscherm\".",
+  "Poi apri il gioco dalla nuova icona. Se sei già in una stanza, scrivi il codice e lo stesso nome, e tocca \"Sì, sono io\".": "Open het spel daarna met het nieuwe icoon. Zit je al in een kamer, vul dan de code en dezelfde naam in en tik op \"Ja, ik ben het\".",
+  "Se il gioco sparisce quando esci, copia il link e aprilo in Safari o Chrome.": "Verdwijnt het spel als je eruit gaat, kopieer dan de link en open hem in Safari of Chrome."
 };
