@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "stanze": {
+      "$codice": {
+        ".read": "$codice.matches(/^[A-Z][A-Z][A-Z][A-Z]$/)",
+        ".write": "$codice.matches(/^[A-Z][A-Z][A-Z][A-Z]$/)",
+        ".validate": "newData.isString() && newData.val().length < 60000"
+      }
+    }
+  }
+}
