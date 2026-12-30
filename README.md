@@ -4,7 +4,7 @@ A drinking game driven by an internal economy, a voting system, a betting system
 
 **Play it here: https://baschi464.github.io/Caposbronzo/**
 
-You need at least 4 people, each with a phone. There is nothing to install and no account to create. The app speaks Italian, English, French, Spanish, German, Portuguese, Dutch and Japanese.
+You need at least 4 people, each with a phone. You can install the app or play on your browser, anyway no account is needed. The app speaks Italian, English, French, Spanish, German, Portuguese, Dutch and Japanese.
 
 <p align="center">
   <img src="docs/home.png" width="230" alt="First screen: language, name, sex and personal sip limit">
