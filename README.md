@@ -70,7 +70,7 @@ Everyone starts with 20 sbronzi.
 
 ### Bets
 
-You can bet up to 10 sbronzi on a challenge. You are paid at the odds you saw when you placed the bet. After each bet the odds move for whoever comes next.
+You can bet up to 10 sbronzi on a challenge. You are paid at the odds you saw when you placed the bet. After each bet the odds of that kind of bet move for whoever comes next.
 
 People playing a challenge cannot bet on it. The exception is challenges where everybody plays, where you can back your own team.
 
@@ -104,9 +104,11 @@ The translations have not been checked by native speakers yet. To fix one, edit 
 
 ## Challenge decks
 
-The original deck has 23 challenges. Before creating a room you can copy it, remove or edit challenges, and write new ones. For each challenge you set the players, the presenter, how the winner is decided and how people drink. You can also write your own bets with your own starting odds.
+The original deck has 23 challenges. Before creating a room you can copy it, remove or edit challenges, and write new ones. For each challenge you set the players, the presenter, how the winner is decided and how people drink. You can also write your own bets with your own starting odds, and one challenge can have several kinds at once: who wins, a number to reach, and your own phrases. Each kind has separate odds.
 
-Decks are saved on your phone. You can publish one for everybody and download decks made by others. A published deck cannot be edited or removed from the app.
+Decks are saved on your phone. You can publish one for everybody and download decks made by others. You can unpublish yours at any time, but only from the phone that published it, because there are no accounts.
+
+Anyone can give one star to a deck. The list shows the decks with the most stars first, and you can search it by name or author. When there are more than 1000 published decks, the oldest one that has never received a star is removed. Its author still has it on their phone.
 
 <p align="center">
   <img src="docs/deck.png" width="230" alt="The original deck">
@@ -144,7 +146,9 @@ window.CONFIG = { databaseURL: "https://your-project-default-rtdb.region.firebas
 
 If you leave the address empty, only the game against bots works.
 
-The rules let anyone who knows a room code read and write that room, and let anyone publish a deck. Do not put private information in either. To remove a published deck, delete its entry under both `mazzi` and `vetrina` in the Firebase console.
+The rules let anyone who knows a room code read and write that room, and let anyone publish a deck. Do not put private information in either. To remove somebody else's deck, delete its entry under both `mazzi` and `vetrina` in the Firebase console and lower `numero/n` by one.
+
+The rules check every step: only the phone that published a deck can remove it, and each phone can add one star per deck. Without accounts this is not cheat proof. Someone who clears the browser data counts as a new phone.
 
 ### Put it online with GitHub Pages
 

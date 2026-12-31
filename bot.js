@@ -13,7 +13,7 @@ G.Bot = function (s, id, tipo) { // restituisce un'azione
   if (r && r.fase === 'voto' && !gioca && !r.voti[id]) return { t: 'vota', id, sq: Math.floor(Math.random() * r.sq.length), x: 1 + Math.floor(Math.random() * 3) };
   if (r && r.fase === 'pronti') {
     if (gioca && M.conPosta(s, r, p) && r.vuole[id] === undefined) return { t: 'vuole', id, x: Math.random() < Math.max(.05, Math.min(.95, 1.1 - p.s / sete)) };
-    if (c.bet !== 'no' && r.pres !== id && (!gioca || M.tuttiGiocano(c) && c.bet === 'chi') && !r.punt.some(b => b.id === id) && p.c > 0 && x < att * .6) return { t: 'punta', id, sq: gioca ? M.squadraDi(r, id) : Math.floor(Math.random() * r.p.length), x: Math.min(p.c, 1 + Math.floor(Math.random() * 8)) };
+    if (c.bets.length && r.pres !== id && (!gioca || M.tuttiGiocano(c) && c.bets.includes('chi')) && !r.punt.some(b => b.id === id) && p.c > 0 && x < att * .6) return { t: 'punta', id, sq: gioca ? M.squadraDi(r, id) : Math.floor(Math.random() * r.p.length), x: Math.min(p.c, 1 + Math.floor(Math.random() * 8)) };
     if (gioca && r.ass[id] === undefined && p.c > 8 && x < .12) return { t: 'assicura', id };
     if (gioca && r.vuole[id] && r.rad[id] === undefined && p.c > 6 && M.conPosta(s, r, p) && x > .9) return { t: 'raddoppia', id };
   }

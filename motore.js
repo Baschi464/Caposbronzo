@@ -11,6 +11,7 @@ const FORMATI = { '1v1': '1 contro 1', '2v2': '2 contro 2', '3v3': '3 contro 3',
    t: 'S' decide il pubblico col bicchierometro, 'O' il risultato è evidente e si scommette.
    asta: tutti i posti si vendono. pres: serve un presentatore. bevi: 1 si beve già giocando, 2 chi perde beve; in entrambi i casi niente sorsi in palio.
    bet: su cosa si scommette. 'chi' vince, 'conta' un numero da raggiungere, 'linee' frasi scritte a mano, 'no' niente.
+   Chi vuole più tipi insieme usa bets, per esempio ['chi', 'conta'], con conte (numeri) e detti (frasi) al posto di linee.
    sp: sfida con una parte speciale nell'app. una: ha parole segrete, quindi esce una volta sola.
    voce: il titolo si dice ad alta voce, quindi è uguale su tutti i telefoni. */
 const D = '1v1';
@@ -43,7 +44,9 @@ MAZZO.forEach(c => { if (c.sp === 'parole') c.testo = 'In ogni squadra uno indov
 // aggiunge a una carta ciò che si ricava dalle altre voci: squadre (n), giocatori (k), presenti minimi
 const squadreDi = f => /^\d$/.test(f) ? +f : 2, unoPerUno = c => c.f === '1v1' || /^\d$/.test(c.f), tuttiGiocano = c => c.f === 'meta' || c.f === 'mf';
 function completa(c, id) { const n = squadreDi(c.f), k = { '1v1': 2, '2v2': 4, '3v3': 6, '4v4': 8, meta: 6, mf: 4 }[c.f] || n;
-  return { bet: c.t === 'O' ? 'chi' : 'no', ...c, id, n, k, min: k + (c.t === 'S' ? 2 : c.pres ? 1 : 0), una: c.sp === 'parole' || c.sp === 'mimo' } }
+  // bets: tutti i tipi di scommessa, sempre in quest'ordine. aSoglia: vince il conteggio, non lo decide il Boss
+  const bet = c.t === 'S' ? 'no' : c.bet || 'chi', bets = c.bets || (bet === 'no' ? [] : [bet]), conte = c.conte || (bet === 'conta' ? c.linee : []), detti = c.detti || (bet === 'linee' ? c.linee : []);
+  return { bet, ...c, bets, conte, detti, aSoglia: bets.includes('conta') && !bets.includes('chi'), id, n, k, min: k + (c.t === 'S' ? 2 : c.pres ? 1 : 0), una: c.sp === 'parole' || c.sp === 'mimo' } }
 MAZZO.forEach((c, i) => MAZZO[i] = { ...completa(c, i), orig: 1 }); // orig: i testi si traducono
 /* Controlla una carta che arriva da fuori (editor, mazzo scaricato) e tiene solo le voci che conosce.
    Un numero indica una sfida originale. Restituisce null se la carta non si può usare. */
@@ -59,12 +62,13 @@ function pulisci(x) {
   if (x.sp === 'indovinello' && c.pres) { c.sp = 'indovinello'; c.dom = tx(x.dom, 400); c.ris = tx(x.ris, 100) }
   if (x.temi && squadreDi(c.f) === 2 && !unoPerUno(c)) { const m = coppia(x.temi, v => tx(v, 200)); if (m && m.some(Boolean)) c.temi = m }
   if (c.t === 'O' && !c.sp) {
-    if (x.bet === 'no') c.bet = 'no';
-    if (x.bet === 'conta') { c.bet = 'conta'; c.unita = tx(x.unita, 20) || 'punti'; c.soglia = Math.round(num(x.soglia, 1, 999, 5)); if (x.stima) c.stima = 1; c.linee = lista(x.linee).slice(0, 4).filter(Array.isArray).map(l => [Math.round(num(l[0], 1, 999, 1)), quota(l[1])]) }
-    if (x.bet === 'linee') { c.bet = 'linee'; c.linee = lista(x.linee).slice(0, 4).filter(l => Array.isArray(l) && tx(l[0], 60)).map(l => [tx(l[0], 60), quota(l[1])]) }
-    if (c.linee && !c.linee.length) { if (c.bet === 'conta') c.linee = [[c.soglia, 2]]; else { c.bet = 'no'; delete c.linee } }
+    const piu = Array.isArray(x.bets), v = piu ? x.bets : x.bet === 'no' ? [] : [x.bet || 'chi'], numeri = piu ? x.conte : x.linee, frasi = lista(piu ? x.detti : x.linee).slice(0, 4).filter(l => Array.isArray(l) && tx(l[0], 60)).map(l => [tx(l[0], 60), quota(l[1])]);
+    const bets = ['chi', 'conta', 'linee'].filter(k => v.includes(k) && (k !== 'linee' || frasi.length)); let conte = [];
+    if (bets.includes('conta')) { c.unita = tx(x.unita, 20) || 'punti'; c.soglia = Math.round(num(x.soglia, 1, 999, 5)); if (x.stima) c.stima = 1; conte = lista(numeri).slice(0, 4).filter(Array.isArray).map(l => [Math.round(num(l[0], 1, 999, 1)), quota(l[1])]); if (!conte.length) conte = [[c.soglia, 2]] }
+    // un tipo solo si scrive nella forma semplice
+    if (!bets.length) c.bet = 'no'; else if (bets.length > 1) { c.bets = bets; if (conte.length) c.conte = conte; if (bets.includes('linee')) c.detti = frasi } else if (bets[0] !== 'chi') { c.bet = bets[0]; c.linee = bets[0] === 'conta' ? conte : frasi }
   }
-  if (c.t === 'O' && !c.bet && c.sp !== 'peppa' && Array.isArray(x.q)) c.q = Array.from({ length: squadreDi(c.f) }, (_, i) => quota(x.q[i]));
+  if (c.t === 'O' && (c.bets ? c.bets.includes('chi') : !c.bet) && c.sp !== 'peppa' && Array.isArray(x.q)) c.q = Array.from({ length: squadreDi(c.f) }, (_, i) => quota(x.q[i]));
   return c;
 }
 // il mazzo della stanza: quello originale, oppure la copia portata da chi l'ha creata
@@ -82,8 +86,10 @@ const dentro = s => Object.values(s.g).filter(p => p.dentro);
 const inSfida = (s, id) => !!s.r && (s.r.sq || []).some(t => t.includes(id));
 const impegnato = (s, id) => inSfida(s, id) || (!!s.r && s.r.pres === id);
 const squadraDi = (r, id) => r.sq.findIndex(t => t.includes(id));
-// quote: ogni linea parte dalla sua quota base e scende con le puntate, mentre le altre salgono
-const quote = r => { const n = Math.max(2, r.p.length), P = r.p.reduce((a, x) => a + x, 0), b = r.base; return r.p.map((x, i) => Math.max(1.05, b[i] / n * (P + n * V.K) / (x + V.K))) };
+// ciò su cui si può puntare, in ordine: [tipo, numero dentro il tipo]
+const opzioni = (c, r) => [].concat(...c.bets.map(k => (k === 'chi' ? r.sq : k === 'conta' ? c.conte : c.detti).map((_, i) => [k, i])));
+// quote: ogni linea parte dalla sua quota base e scende con le puntate, mentre le altre dello stesso tipo (gr) salgono
+const quote = r => r.p.map((x, i) => { const g = r.p.filter((_, j) => !r.gr || r.gr[j] === r.gr[i]), n = Math.max(2, g.length), P = g.reduce((a, y) => a + y, 0); return Math.max(1.05, r.base[i] / n * (P + n * V.K) / (x + V.K)) });
 const sbr = x => ({ n: 'sbronzo', x });
 const aperto = s => !!s.r && ['asta', 'pronti', 'gioco', 'voto'].includes(s.r.fase);
 const conPosta = (s, r, p) => !!r.sorsi && !esente(s, p);
@@ -166,9 +172,9 @@ function riduci(s0, z, ora) {
     }
 
     case 'punta': {
-      attivo(); if (!r || r.fase !== 'pronti' || c.bet === 'no') stop('Le scommesse sono chiuse.');
+      attivo(); if (!r || r.fase !== 'pronti' || !c.bets.length) stop('Le scommesse sono chiuse.');
       if (r.pres === z.id) stop('Il presentatore non scommette.'); if (!(z.sq in r.p)) stop('Scegli su chi puntare.');
-      if (inSfida(s, z.id)) { if (!tuttiGiocano(c) || c.bet !== 'chi') stop('Chi gioca non scommette.'); if (squadraDi(r, z.id) !== z.sq) stop('Puoi puntare solo sulla tua squadra.') }
+      if (inSfida(s, z.id)) { if (!tuttiGiocano(c) || !c.bets.includes('chi')) stop('Chi gioca non scommette.'); if (squadraDi(r, z.id) !== z.sq) stop('Puoi puntare solo sulla tua squadra.') }
       const gia = r.punt.filter(x => x.id === z.id).reduce((a, x) => a + x.x, 0); intero(z.x);
       if (gia + z.x > V.puntataMax) stop('Massimo {0} sbronzi a sfida.', V.puntataMax);
       const o = cent(quote(r)[z.sq]); if (z.q !== undefined && Math.abs(z.q - o) > .001) stop('La quota è appena cambiata, ricontrolla.');
@@ -185,14 +191,14 @@ function riduci(s0, z, ora) {
     }
     case 'via': sonoBoss(); fase('pronti'); r.fase = 'gioco'; r.sq.flat().forEach(i => { if (r.sorsi && r.vuole[i] === undefined) r.vuole[i] = 0 });
       if (c.sp === 'peppa') { const k = mescola(['Peppa', 'Asso', 'Cavallo', 'Re']); r.carte = {}; r.sq.flat().forEach((i, j) => r.carte[i] = k[j]); r.sc = [] }
-      if (c.bet === 'conta') r.dom = 0; if (c.bet === 'linee') r.av = c.linee.map(() => false);
+      if (c.bets.includes('conta')) r.dom = 0; if (c.bets.includes('linee')) r.av = c.detti.map(() => false);
       if (c.sp === 'parole') { r.tur = 0; r.ok = [[], []]; r.usato = [0, 0]; r.inT = 0 }
       break;
 
     // scommesse su un conteggio, come in Chi è più: il Boss conta e poi chiude
     case 'avvera': sonoBoss(); fase('gioco'); if (!r.av || !(z.x in r.av)) stop('Adesso non si può.'); r.av[z.x] = !r.av[z.x]; break;
-    case 'domanda': sonoBoss(); fase('gioco'); if (c.bet !== 'conta') stop('Adesso non si può.'); r.dom = Math.max(0, r.dom + (z.x < 0 ? -1 : 1)); break;
-    case 'insieme': sonoBoss(); fase('gioco'); if (c.bet !== 'conta') stop('Adesso non si può.'); risolvi(r.dom >= c.soglia ? r.sq.map((_, i) => i) : []); break;
+    case 'domanda': sonoBoss(); fase('gioco'); if (!c.bets.includes('conta')) stop('Adesso non si può.'); r.dom = Math.max(0, r.dom + (z.x < 0 ? -1 : 1)); break;
+    case 'insieme': sonoBoss(); fase('gioco'); if (!c.aSoglia) stop('Adesso non si può.'); risolvi(r.dom >= c.soglia ? r.sq.map((_, i) => i) : []); break;
     // La Peppa
     case 'scambio': attivo(); fase('gioco'); if (c.sp !== 'peppa' || !inSfida(s, z.id) || !inSfida(s, z.a) || z.a === z.id) stop('Questo scambio non si può fare.');
       if (r.sc.some(x => x.da === z.id)) stop('Prima aspetta che ti risponda.'); r.sc.push({ k: s.k++, da: z.id, a: z.a }); break;
@@ -212,8 +218,8 @@ function riduci(s0, z, ora) {
       if (dentro(s).every(g => inSfida(s, g.id) || r.voti[g.id])) chiudiVoto(); break;
     }
     case 'fineVoto': if (!r || r.fase !== 'voto' || (ora < r.fine && s.boss !== z.id)) return s0; if (ora < r.fine && !Object.keys(r.voti).length) stop('Non ha ancora votato nessuno.'); chiudiVoto(); break;
-    case 'vince': sonoBoss(); if (!r || r.fase !== 'gioco' || c.t !== 'O' || c.bet === 'conta' || c.sp === 'peppa' || !r.sq[z.sq]) stop('Adesso non si può.'); risolvi([z.sq]); break;
-    case 'correggi': sonoBoss(); if (!r || r.fase !== 'fine' || c.bet === 'conta' || c.sp === 'peppa' || !r.sq[z.sq]) stop('Non c\'è un risultato da correggere.'); storna(); delete r.bic; risolvi([z.sq]); break;
+    case 'vince': sonoBoss(); if (!r || r.fase !== 'gioco' || c.t !== 'O' || c.aSoglia || c.sp === 'peppa' || !r.sq[z.sq]) stop('Adesso non si può.'); risolvi([z.sq]); break;
+    case 'correggi': sonoBoss(); if (!r || r.fase !== 'fine' || c.aSoglia || c.sp === 'peppa' || !r.sq[z.sq]) stop('Non c\'è un risultato da correggere.'); storna(); delete r.bic; risolvi([z.sq]); break;
     case 'annulla': sonoBoss(); if (!r || !(aperto(s) || r.fase === 'fine')) stop('Non c\'è niente da annullare.'); annulla(); break;
     case 'finisci': sonoBoss(); if (aperto(s)) annulla(); s.off = []; delete s.sir; delete s.scelta; s.finita = ora; break;
     case 'salta': sonoBoss(); if (!aperto(s)) stop('Non c\'è una sfida da saltare.'); annulla(); return riduci(s, { t: 'prossima', id: z.id }, ora);
@@ -284,9 +290,9 @@ function riduci(s0, z, ora) {
       if (n && !esente(s, g)) { r.bev[i] = n; s.off.push({ k: s.k++, da: '', a: i, n, sf: s.n, premio: r.sorsi && !!r.vuole[i] }) }
       if (c.stima && !esente(s, g)) { const b = 1 + Math.ceil(r.dom / 2); beve(g, b); r.bev[i] = b } }) });
     if (r.pres) { dai(r.pres, r.partecipa); st(r.pres, 'g', 1) }
-    const pari = c.bet === 'chi' && c.sp !== 'peppa' && v.length === r.sq.length;
-    const linee = c.bet === 'conta' ? c.linee.map(l => r.dom >= l[0]) : c.bet === 'linee' ? r.av : r.sq.map((t, i) => c.sp === 'peppa' ? !v.includes(i) : v.includes(i));
-    r.punt.forEach(b => { b.esito = pari ? b.x : linee[b.sq] ? Math.round(b.x * b.o) : 0; if (b.esito) dai(b.id, b.esito); st(b.id, 'sco', 1); st(b.id, 'net', b.esito - b.x);
+    const pari = c.sp !== 'peppa' && v.length === r.sq.length, op = opzioni(c, r); // col pareggio le puntate su chi vince si restituiscono
+    const presa = op.map(([k, i]) => k === 'conta' ? r.dom >= c.conte[i][0] : k === 'linee' ? r.av[i] : c.sp === 'peppa' ? !v.includes(i) : v.includes(i));
+    r.punt.forEach(b => { b.esito = pari && op[b.sq][0] === 'chi' ? b.x : presa[b.sq] ? Math.round(b.x * b.o) : 0; if (b.esito) dai(b.id, b.esito); st(b.id, 'sco', 1); st(b.id, 'net', b.esito - b.x);
       const g = s.g[b.id]; if (g) g.b = (g.b || []).concat([[s.n, r.c, linea(s, r, b.sq), b.x, b.o, b.esito]]).slice(-30) });
   }
   function storna() { Object.values(s.g).forEach(g => { if (g.b) g.b = g.b.filter(x => x[0] !== s.n) }); Object.entries(r.delta || {}).forEach(([i, x]) => { const g = s.g[i]; if (g) { const y = Math.min(g.c, x); g.c -= y; s.cassa += y } });
@@ -318,11 +324,11 @@ function chiama(s, ids, k) { const o = [], pool = ids.slice(), mu = pool.reduce(
   while (o.length < k && pool.length) { const i = pesato(pool, pool.map(j => Math.exp(-V.spinta * (s.g[j].g - mu)))); pool.splice(pool.indexOf(i), 1); o.push(i) } return o }
 function dividi(r, c, ids) { const m = mescola(ids), n = c.n, h = m.length / n; r.sq = Array.from({ length: n }, (_, i) => m.slice(i * h, (i + 1) * h)) }
 // premi e quote di partenza, quando le squadre sono fatte
-function prepara(s, r, c) { const n = r.sq.flat().length + (r.pres ? 1 : 0), w = c.bet === 'conta' ? r.sq.flat().length : c.sp === 'peppa' ? 3 : Math.max(...r.sq.map(t => t.length));
+function prepara(s, r, c) { const n = r.sq.flat().length + (r.pres ? 1 : 0), w = c.aSoglia ? r.sq.flat().length : c.sp === 'peppa' ? 3 : Math.max(...r.sq.map(t => t.length));
   const u = V.quotaCassa * s.cassa / (n + 4 * w); r.partecipa = V.partecipa; r.vince = Math.max(V.vinciMin, Math.min(V.vinciMax, Math.round(5 * u)));
-  r.base = c.bet === 'no' ? [] : c.linee ? c.linee.map(l => l[1]) : r.sq.map((_, i) => c.q ? c.q[i] : r.sq.length); r.p = r.base.map(() => 0) }
+  const op = opzioni(c, r); r.base = op.map(([k, i]) => k === 'conta' ? c.conte[i][1] : k === 'linee' ? c.detti[i][1] : c.q ? c.q[i] : r.sq.length); r.gr = op.map(o => c.bets.indexOf(o[0])); r.p = r.base.map(() => 0) }
 // nomi da mostrare: la squadra, e ciò su cui si può puntare. Un elenco è un testo da tradurre, una stringa no
 const squadra = (s, r, i) => { const c = mazzo(s)[r.c]; return unoPerUno(c) ? (s.g[r.sq[i][0]] || {}).nome || '' : [(c.f === 'mf' ? ['Maschi', 'Femmine'] : ['Rossi', 'Bianchi'])[i]] };
-const linea = (s, r, i) => { const c = mazzo(s)[r.c]; return c.bet === 'conta' ? ['Almeno {0} {1}', c.linee[i][0], c.orig ? [c.unita] : c.unita] : c.bet === 'linee' ? c.linee[i][0] : squadra(s, r, i) };
-G.Motore = { mazzo, completa, pulisci, squadra, linea, unoPerUno, squadreDi, PESO: 24000, CARTE: 60, V, FORMATI, MAZZO, LIVELLI, livello, quote, cent, dentro, inSfida, impegnato, squadraDi, tuttiGiocano, conPosta, aperto, adatte, assicura, raddoppio, sorsi, rifiuto, esente, riduci };
+const linea = (s, r, x) => { const c = mazzo(s)[r.c], [k, i] = opzioni(c, r)[x]; return k === 'conta' ? ['Almeno {0} {1}', c.conte[i][0], c.orig ? [c.unita] : c.unita] : k === 'linee' ? c.detti[i][0] : squadra(s, r, i) };
+G.Motore = { mazzo, completa, pulisci, squadra, linea, opzioni, unoPerUno, squadreDi, PESO: 24000, CARTE: 60, V, FORMATI, MAZZO, LIVELLI, livello, quote, cent, dentro, inSfida, impegnato, squadraDi, tuttiGiocano, conPosta, aperto, adatte, assicura, raddoppio, sorsi, rifiuto, esente, riduci };
 })(typeof window === 'undefined' ? globalThis : window);

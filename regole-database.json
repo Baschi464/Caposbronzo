@@ -10,14 +10,14 @@
     "mazzi": {
       "$id": {
         ".read": true,
-        ".write": "!data.exists() && newData.exists()",
+        ".write": "(!data.exists() && newData.exists()) || (data.exists() && !newData.exists() && !newData.parent().parent().child('vetrina').child($id).exists())",
         ".validate": "newData.isString() && newData.val().length < 30000 && newData.parent().parent().child('vetrina').child($id).exists()"
       }
     },
     "vetrina": {
       ".read": true,
       "$id": {
-        ".write": "!data.exists() && newData.exists()",
+        ".write": "newData.parent().parent().child('numero').child('id').val() === $id && newData.parent().parent().child('numero').child('n').val() !== root.child('numero').child('n').val() && ((!data.exists() && newData.exists() && !newData.child('s').exists() && newData.parent().parent().child('chiavi').child($id).isString()) || (data.exists() && !newData.exists() && !newData.parent().parent().child('mazzi').child($id).exists() && ((root.child('chiavi').child($id).exists() && newData.parent().parent().child('numero').child('p').val() === root.child('chiavi').child($id).val()) || (!data.child('s').exists() && root.child('numero').child('n').val() > 1000))))",
         ".validate": "newData.hasChildren(['n','a','c','t']) && newData.parent().parent().child('mazzi').child($id).exists()",
         "n": {
           ".validate": "newData.isString() && newData.val().length <= 30"
@@ -31,9 +31,58 @@
         "t": {
           ".validate": "newData.val() === now"
         },
+        "s": {
+          ".write": "newData.isNumber() && newData.parent().parent().parent().child('stelle').child($id).child('u').isString() && ((newData.val() === (data.exists() ? data.val() : 0) + 1 && !root.child('stelle').child($id).child('v').child(newData.parent().parent().parent().child('stelle').child($id).child('u').val()).exists() && newData.parent().parent().parent().child('stelle').child($id).child('v').child(newData.parent().parent().parent().child('stelle').child($id).child('u').val()).exists()) || (data.exists() && newData.val() === data.val() - 1 && root.child('stelle').child($id).child('v').child(newData.parent().parent().parent().child('stelle').child($id).child('u').val()).exists() && !newData.parent().parent().parent().child('stelle').child($id).child('v').child(newData.parent().parent().parent().child('stelle').child($id).child('u').val()).exists()))",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
         "$altro": {
           ".validate": false
         }
+      },
+      ".indexOn": [
+        "s",
+        "t"
+      ]
+    },
+    "chiavi": {
+      "$id": {
+        ".write": "(!data.exists() && newData.exists() && !root.child('vetrina').child($id).exists() && newData.parent().parent().child('vetrina').child($id).exists()) || (!newData.exists() && !newData.parent().parent().child('vetrina').child($id).exists())",
+        ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 64"
+      }
+    },
+    "stelle": {
+      "$id": {
+        ".write": "!newData.exists() && !newData.parent().parent().child('vetrina').child($id).exists()",
+        "u": {
+          ".write": "newData.exists() && newData.parent().parent().parent().child('vetrina').child($id).child('s').val() !== root.child('vetrina').child($id).child('s').val()",
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{32}$/)"
+        },
+        "v": {
+          "$voto": {
+            ".write": "newData.parent().parent().child('u').val() === $voto && newData.parent().parent().parent().parent().child('vetrina').child($id).child('s').val() !== root.child('vetrina').child($id).child('s').val()",
+            ".validate": "newData.val() === true"
+          }
+        },
+        "$altro": {
+          ".validate": false
+        }
+      }
+    },
+    "numero": {
+      ".read": true,
+      ".write": "newData.child('id').isString() && ((newData.child('n').val() === (data.exists() ? data.child('n').val() : 0) + 1 && !root.child('vetrina').child(newData.child('id').val()).exists() && newData.parent().child('vetrina').child(newData.child('id').val()).exists()) || (newData.child('n').val() === (data.exists() ? data.child('n').val() : 0) - 1 && root.child('vetrina').child(newData.child('id').val()).exists() && !newData.parent().child('vetrina').child(newData.child('id').val()).exists()))",
+      ".validate": "newData.hasChildren(['n', 'id'])",
+      "n": {
+        ".validate": "newData.isNumber()"
+      },
+      "id": {
+        ".validate": "newData.isString() && newData.val().length <= 40"
+      },
+      "p": {
+        ".validate": "newData.isString() && newData.val().length <= 64"
+      },
+      "$altro": {
+        ".validate": false
       }
     }
   }
