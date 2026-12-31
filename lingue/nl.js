@@ -306,7 +306,6 @@ Lingue.testi.nl = {
   "Togli {0}": "{0} verwijderen",
   "Scarica questo mazzo": "Download deze kaartset",
   "È il mazzo in uso": "Deze kaartset is in gebruik",
-  "Gioca con questo mazzo": "Speel met deze kaartset",
   "Fai una copia da modificare": "Maak een kopie om aan te passen",
   "Anteprima": "Voorbeeld",
   "Mazzo": "Kaartset",
@@ -586,5 +585,6 @@ Lingue.testi.nl = {
   "Non ci riesco, riprova più tardi.": "Dat lukt niet, probeer het later nog eens.",
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Hij is gepubliceerd. Pas je hem aan, dan zien anderen dat pas als je hem bijwerkt.",
   "Aggiorna il mazzo pubblicato": "Werk de gepubliceerde kaartset bij",
-  "Mazzo pubblicato aggiornato": "Gepubliceerde kaartset bijgewerkt"
+  "Mazzo pubblicato aggiornato": "Gepubliceerde kaartset bijgewerkt",
+  "Usa questo mazzo": "Gebruik deze kaartset"
 };

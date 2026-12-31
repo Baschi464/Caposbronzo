@@ -306,7 +306,6 @@ Lingue.testi.fr = {
   "Togli {0}": "Retirer {0}",
   "Scarica questo mazzo": "Télécharger ce paquet",
   "È il mazzo in uso": "C'est le paquet utilisé",
-  "Gioca con questo mazzo": "Jouer avec ce paquet",
   "Fai una copia da modificare": "Faire une copie à modifier",
   "Anteprima": "Aperçu",
   "Mazzo": "Paquet",
@@ -586,5 +585,6 @@ Lingue.testi.fr = {
   "Non ci riesco, riprova più tardi.": "Je n'y arrive pas, réessaie plus tard.",
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Il est publié. Si tu le modifies, les autres ne voient les changements que quand tu le mets à jour.",
   "Aggiorna il mazzo pubblicato": "Mettre à jour le paquet publié",
-  "Mazzo pubblicato aggiornato": "Paquet publié mis à jour"
+  "Mazzo pubblicato aggiornato": "Paquet publié mis à jour",
+  "Usa questo mazzo": "Utiliser ce paquet"
 };

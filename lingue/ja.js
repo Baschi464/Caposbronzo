@@ -306,7 +306,6 @@ Lingue.testi.ja = {
   "Togli {0}": "{0}を外す",
   "Scarica questo mazzo": "このデッキを保存",
   "È il mazzo in uso": "使用中のデッキです",
-  "Gioca con questo mazzo": "このデッキで遊ぶ",
   "Fai una copia da modificare": "コピーして編集",
   "Anteprima": "プレビュー",
   "Mazzo": "デッキ",
@@ -586,5 +585,6 @@ Lingue.testi.ja = {
   "Non ci riesco, riprova più tardi.": "できません。あとで試してください。",
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "公開中です。編集した内容は、更新するまでほかの人には見えません。",
   "Aggiorna il mazzo pubblicato": "公開中のデッキを更新",
-  "Mazzo pubblicato aggiornato": "公開中のデッキを更新しました"
+  "Mazzo pubblicato aggiornato": "公開中のデッキを更新しました",
+  "Usa questo mazzo": "このデッキを使う"
 };

@@ -26,8 +26,8 @@ const pagine = {
   mazzo() { const m = st.m, inUso = scelto().id === m.id, mio = st.pub ? vetrina.mio(st.pub) : st.mio && vetrina.copiaDi(m.id), voce = st.voce;
     const leva = mio ? btn('oRitira', st.sic === 3 ? T('Tocca ancora per toglierlo') : T('Togli dai pubblicati'), 'q', mio.id) : '';
     const riga = c => `<div class="rig"><button class="it" data-f="oSfida" data-x="${c.id}"><span><b>${E(tt(c, 'nome'))}</b>${tipo(c)}</span></button>${st.mio ? `<button class="via" data-f="oTogli" data-x="${c.id}" aria-label="${E(T('Togli {0}', tt(c, 'nome')))}">✕</button>` : ''}</div>`;
-    const sopra = st.pub ? btn('oScarica', T('Scarica questo mazzo')) : m.fisso ? btn('oUsa', inUso ? T('È il mazzo in uso') : T('Gioca con questo mazzo'), '', '', inUso) + btn('oCopia', T('Fai una copia da modificare'), 'q')
-      : btn('oUsa', inUso ? T('È il mazzo in uso') : T('Gioca con questo mazzo'), '', '', inUso || !m.carte.length);
+    const sopra = st.pub ? btn('oUsa', T('Usa questo mazzo')) + btn('oScarica', T('Scarica questo mazzo'), 'q') : m.fisso ? btn('oUsa', inUso ? T('È il mazzo in uso') : T('Usa questo mazzo'), '', '', inUso) + btn('oCopia', T('Fai una copia da modificare'), 'q')
+      : btn('oUsa', inUso ? T('È il mazzo in uso') : T('Usa questo mazzo'), '', '', inUso || !m.carte.length);
     return [st.pub ? T('Anteprima') : T('Mazzo'), `<div class="card col">${st.mio ? campo('nomeMazzo', T('Nome del mazzo'), m.nome, 30) : `<h2>${E(nomeM(m))}</h2>`}<p>${quante(m.carte.length)}${m.autore ? ', ' + T('di {0}', E(m.autore)) : ''}${voce ? `, ★ ${voce.stelle}` : ''}</p>${sopra}${st.pub && !mio ? btn('oStella', vetrina.voto(st.pub) ? T('Togli la stella') : '★ ' + T('Dai una stella'), 'q') : ''}</div>
       ${st.mio ? `<div class="two" style="margin-bottom:16px">${btn('oCrea', T('Crea una sfida'))}${btn('oAggiungi', T('Prendi dalle originali'), 'q')}</div>` : ''}
       ${st.tolta ? `<div style="margin-bottom:16px">${btn('oRimetti', T('Rimetti "{0}"', E(st.tolta.nome)), 'w')}</div>` : ''}
@@ -79,7 +79,10 @@ const azioni = {
   oMazzo: id => { const m = archivio.prendi(id); apriMazzo(m, !m.fisso) },
   oNuovo: () => { const m = new Mazzo({ nome: T('Il mio mazzo') }); archivio.salva(m); apriMazzo(m, true) },
   oCopia: () => { const m = st.m.copia(T('Copia di {0}', nomeM(st.m))); archivio.salva(m); apriMazzo(m, true); toast(T('Copia salvata, ora puoi modificarla')) },
-  oUsa: () => { mem.set('mazzo', st.m.id); toast(T('Giochi con {0}', nomeM(st.m))); vai('') },
+  oUsa: () => {
+    // un mazzo della vetrina prima si salva qui, a meno che ce ne sia già uno uguale
+    if (st.pub) { const f = m => JSON.stringify([m.nome, m.carte]), gia = archivio.tutti().find(m => f(m) === f(st.m)); if (gia) st.m = gia; else archivio.salva(st.m) }
+    mem.set('mazzo', st.m.id); toast(T('Giochi con {0}', nomeM(st.m))); vai('') },
   oSfida: i => { const c = st.m.sfide[i]; st.i = +i; if (!st.mio) { st.c = c; return vai('leggi') } st.c = bozza(c); vai('carta') },
   oCrea: () => { st.i = -1; st.c = bozza({}); vai('carta') },
   oTogli: i => { const c = st.m.sfide[i]; st.tolta = { i: +i, nome: tt(c, 'nome'), carta: st.m.togli(+i) }; salva(); disegna() },

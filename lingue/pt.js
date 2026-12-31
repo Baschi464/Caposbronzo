@@ -306,7 +306,6 @@ Lingue.testi.pt = {
   "Togli {0}": "Tirar {0}",
   "Scarica questo mazzo": "Descarregar este baralho",
   "È il mazzo in uso": "É o baralho em uso",
-  "Gioca con questo mazzo": "Jogar com este baralho",
   "Fai una copia da modificare": "Fazer uma cópia para modificar",
   "Anteprima": "Pré-visualização",
   "Mazzo": "Baralho",
@@ -586,5 +585,6 @@ Lingue.testi.pt = {
   "Non ci riesco, riprova più tardi.": "Não consigo, tenta mais tarde.",
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Está publicado. Se o modificares, os outros só veem as alterações quando o atualizares.",
   "Aggiorna il mazzo pubblicato": "Atualizar o baralho publicado",
-  "Mazzo pubblicato aggiornato": "Baralho publicado atualizado"
+  "Mazzo pubblicato aggiornato": "Baralho publicado atualizado",
+  "Usa questo mazzo": "Usar este baralho"
 };

@@ -306,7 +306,6 @@ Lingue.testi.en = {
   "Togli {0}": "Remove {0}",
   "Scarica questo mazzo": "Download this deck",
   "È il mazzo in uso": "This deck is in use",
-  "Gioca con questo mazzo": "Play with this deck",
   "Fai una copia da modificare": "Make a copy to edit",
   "Anteprima": "Preview",
   "Mazzo": "Deck",
@@ -586,5 +585,6 @@ Lingue.testi.en = {
   "Non ci riesco, riprova più tardi.": "I can't do it, try again later.",
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "It's published. If you edit it, others see the changes only after you update it.",
   "Aggiorna il mazzo pubblicato": "Update the published deck",
-  "Mazzo pubblicato aggiornato": "Published deck updated"
+  "Mazzo pubblicato aggiornato": "Published deck updated",
+  "Usa questo mazzo": "Use this deck"
 };

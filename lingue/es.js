@@ -306,7 +306,6 @@ Lingue.testi.es = {
   "Togli {0}": "Quitar {0}",
   "Scarica questo mazzo": "Descargar este mazo",
   "È il mazzo in uso": "Es el mazo en uso",
-  "Gioca con questo mazzo": "Jugar con este mazo",
   "Fai una copia da modificare": "Hacer una copia para modificarla",
   "Anteprima": "Vista previa",
   "Mazzo": "Mazo",
@@ -586,5 +585,6 @@ Lingue.testi.es = {
   "Non ci riesco, riprova più tardi.": "No lo consigo, prueba más tarde.",
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Está publicado. Si lo modificas, los demás ven los cambios solo cuando lo actualices.",
   "Aggiorna il mazzo pubblicato": "Actualizar el mazo publicado",
-  "Mazzo pubblicato aggiornato": "Mazo publicado actualizado"
+  "Mazzo pubblicato aggiornato": "Mazo publicado actualizado",
+  "Usa questo mazzo": "Usar este mazo"
 };

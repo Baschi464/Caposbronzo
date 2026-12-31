@@ -306,7 +306,6 @@ Lingue.testi.de = {
   "Togli {0}": "{0} entfernen",
   "Scarica questo mazzo": "Dieses Deck laden",
   "È il mazzo in uso": "Dieses Deck ist in Gebrauch",
-  "Gioca con questo mazzo": "Mit diesem Deck spielen",
   "Fai una copia da modificare": "Kopie zum Bearbeiten machen",
   "Anteprima": "Vorschau",
   "Mazzo": "Deck",
@@ -586,5 +585,6 @@ Lingue.testi.de = {
   "Non ci riesco, riprova più tardi.": "Das klappt nicht, versuch es später noch mal.",
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Es ist veröffentlicht. Wenn du es änderst, sehen andere das erst, wenn du es aktualisierst.",
   "Aggiorna il mazzo pubblicato": "Veröffentlichtes Deck aktualisieren",
-  "Mazzo pubblicato aggiornato": "Veröffentlichtes Deck aktualisiert"
+  "Mazzo pubblicato aggiornato": "Veröffentlichtes Deck aktualisiert",
+  "Usa questo mazzo": "Dieses Deck benutzen"
 };
