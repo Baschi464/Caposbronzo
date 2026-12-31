@@ -586,5 +586,7 @@ Lingue.testi.nl = {
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Hij is gepubliceerd. Pas je hem aan, dan zien anderen dat pas als je hem bijwerkt.",
   "Aggiorna il mazzo pubblicato": "Werk de gepubliceerde kaartset bij",
   "Mazzo pubblicato aggiornato": "Gepubliceerde kaartset bijgewerkt",
-  "Usa questo mazzo": "Gebruik deze kaartset"
+  "Usa questo mazzo": "Gebruik deze kaartset",
+  "Questa stanza è scaduta, durano 24 ore.": "Deze kamer is verlopen, ze blijven 24 uur bestaan.",
+  "Questa stanza non c'è più.": "Deze kamer bestaat niet meer."
 };

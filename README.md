@@ -146,7 +146,9 @@ window.CONFIG = { databaseURL: "https://your-project-default-rtdb.region.firebas
 
 If you leave the address empty, only the game against bots works.
 
-The rules let anyone who knows a room code read and write that room, and let anyone publish a deck. Do not put private information in either. To remove somebody else's deck, delete its entry under both `mazzi` and `vetrina` in the Firebase console and lower `numero/n` by one.
+The rules let anyone who knows a room code read and write that room, and let anyone publish a deck. Do not put private information in either.
+
+A room lasts 24 hours from the moment it is created, then nobody can use it. There is no server, so the data is deleted by the first phone that connects after that. To remove somebody else's deck, delete its entry under both `mazzi` and `vetrina` in the Firebase console and lower `numero/n` by one.
 
 The rules check every step: only the phone that published a deck can remove it, and each phone can add one star per deck. Without accounts this is not cheat proof. Someone who clears the browser data counts as a new phone.
 

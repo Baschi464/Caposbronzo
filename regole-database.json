@@ -102,6 +102,14 @@
           ".validate": false
         }
       }
+    },
+    "nate": {
+      ".read": "query.orderByValue && query.endAt !== null && query.endAt <= now - 86400000",
+      ".indexOn": ".value",
+      "$codice": {
+        ".write": "newData.exists() ? $codice.matches(/^[A-Z][A-Z][A-Z][A-Z]$/) : (data.val() <= now - 86400000 && !newData.parent().parent().child('stanze').child($codice).exists())",
+        ".validate": "newData.val() === now"
+      }
     }
   }
 }

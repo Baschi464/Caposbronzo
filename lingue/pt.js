@@ -586,5 +586,7 @@ Lingue.testi.pt = {
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Está publicado. Se o modificares, os outros só veem as alterações quando o atualizares.",
   "Aggiorna il mazzo pubblicato": "Atualizar o baralho publicado",
   "Mazzo pubblicato aggiornato": "Baralho publicado atualizado",
-  "Usa questo mazzo": "Usar este baralho"
+  "Usa questo mazzo": "Usar este baralho",
+  "Questa stanza è scaduta, durano 24 ore.": "Esta sala expirou, duram 24 horas.",
+  "Questa stanza non c'è più.": "Esta sala já não existe."
 };

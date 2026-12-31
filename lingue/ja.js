@@ -586,5 +586,7 @@ Lingue.testi.ja = {
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "公開中です。編集した内容は、更新するまでほかの人には見えません。",
   "Aggiorna il mazzo pubblicato": "公開中のデッキを更新",
   "Mazzo pubblicato aggiornato": "公開中のデッキを更新しました",
-  "Usa questo mazzo": "このデッキを使う"
+  "Usa questo mazzo": "このデッキを使う",
+  "Questa stanza è scaduta, durano 24 ore.": "この部屋は期限切れです。部屋は24時間で終わります。",
+  "Questa stanza non c'è più.": "この部屋はもうありません。"
 };

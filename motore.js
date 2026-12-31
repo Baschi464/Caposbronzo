@@ -100,16 +100,20 @@ const sorsi = (r, id, vinto) => { const n = V.posta * (r.rad[id] !== undefined ?
 const adatte = s => { const n = dentro(s).length, m = dentro(s).filter(p => p.sesso === 'm').length, f = dentro(s).filter(p => p.sesso === 'f').length;
   return mazzo(s).filter(c => n >= c.min && !(c.una && s.usate.includes(c.id)) && (c.f !== 'mf' || (s.mf && m >= 2 && f >= 2))) };
 
+// una stanza dura 24 ore da quando è stata creata, in ogni caso
+const VITA = 864e5, scaduta = (s, ora) => !!s.nata && ora - s.nata >= VITA;
+
 function riduci(s0, z, ora) {
   if (z.t === 'crea') {
-    if (s0 && !s0.finita && s0.ts > ora - 864e5 && Object.keys(s0.g).length) stop('Questo codice è già preso, riprova.');
-    const s = { v: 2, codice: z.codice, boss: z.id, mf: !!z.mf, g: {}, n: 0, r: null, cassa: 0, off: [], ev: [], k: 1, usate: [], ts: ora };
+    if (s0 && !s0.finita && !scaduta(s0, ora) && (s0.nata || s0.ts) > ora - VITA && Object.keys(s0.g).length) stop('Questo codice è già preso, riprova.');
+    const s = { v: 2, codice: z.codice, boss: z.id, mf: !!z.mf, g: {}, n: 0, r: null, cassa: 0, off: [], ev: [], k: 1, usate: [], ts: ora, nata: ora };
     if (z.mazzo) { const l = (Array.isArray(z.mazzo.carte) ? z.mazzo.carte : []).map(pulisci).filter(x => x !== null).slice(0, 60); if (!l.length) stop('Il mazzo è vuoto.');
       if (JSON.stringify(l).length > 24000) stop('Il mazzo è troppo pesante, togli qualche sfida.'); s.mazzo = l; s.mn = String(z.mazzo.nome || '').slice(0, 30) }
     s.lin = String(z.lin || 'it').slice(0, 2); // lingua delle parole da indovinare, uguale per tutti
     entra(s, z); return s;
   }
   if (!s0) stop('Questa stanza non esiste.');
+  if (scaduta(s0, ora)) stop('Questa stanza è scaduta, durano 24 ore.');
   if (s0.finita) stop('La partita è finita.');
   const s = JSON.parse(JSON.stringify(s0)); s.ts = ora;
   const p = s.g[z.id], r = s.r, q = s.g[z.a], c = r && mazzo(s)[r.c];
@@ -330,5 +334,5 @@ function prepara(s, r, c) { const n = r.sq.flat().length + (r.pres ? 1 : 0), w =
 // nomi da mostrare: la squadra, e ciò su cui si può puntare. Un elenco è un testo da tradurre, una stringa no
 const squadra = (s, r, i) => { const c = mazzo(s)[r.c]; return unoPerUno(c) ? (s.g[r.sq[i][0]] || {}).nome || '' : [(c.f === 'mf' ? ['Maschi', 'Femmine'] : ['Rossi', 'Bianchi'])[i]] };
 const linea = (s, r, x) => { const c = mazzo(s)[r.c], [k, i] = opzioni(c, r)[x]; return k === 'conta' ? ['Almeno {0} {1}', c.conte[i][0], c.orig ? [c.unita] : c.unita] : k === 'linee' ? c.detti[i][0] : squadra(s, r, i) };
-G.Motore = { mazzo, completa, pulisci, squadra, linea, opzioni, unoPerUno, squadreDi, PESO: 24000, CARTE: 60, V, FORMATI, MAZZO, LIVELLI, livello, quote, cent, dentro, inSfida, impegnato, squadraDi, tuttiGiocano, conPosta, aperto, adatte, assicura, raddoppio, sorsi, rifiuto, esente, riduci };
+G.Motore = { mazzo, completa, pulisci, squadra, linea, opzioni, unoPerUno, squadreDi, PESO: 24000, CARTE: 60, V, FORMATI, MAZZO, LIVELLI, livello, quote, cent, dentro, inSfida, impegnato, squadraDi, tuttiGiocano, conPosta, aperto, adatte, assicura, raddoppio, sorsi, rifiuto, esente, scaduta, VITA, riduci };
 })(typeof window === 'undefined' ? globalThis : window);

@@ -586,5 +586,7 @@ Lingue.testi.en = {
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "It's published. If you edit it, others see the changes only after you update it.",
   "Aggiorna il mazzo pubblicato": "Update the published deck",
   "Mazzo pubblicato aggiornato": "Published deck updated",
-  "Usa questo mazzo": "Use this deck"
+  "Usa questo mazzo": "Use this deck",
+  "Questa stanza è scaduta, durano 24 ore.": "This room has expired, they last 24 hours.",
+  "Questa stanza non c'è più.": "This room is gone."
 };

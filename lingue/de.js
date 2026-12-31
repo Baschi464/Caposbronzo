@@ -586,5 +586,7 @@ Lingue.testi.de = {
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Es ist veröffentlicht. Wenn du es änderst, sehen andere das erst, wenn du es aktualisierst.",
   "Aggiorna il mazzo pubblicato": "Veröffentlichtes Deck aktualisieren",
   "Mazzo pubblicato aggiornato": "Veröffentlichtes Deck aktualisiert",
-  "Usa questo mazzo": "Dieses Deck benutzen"
+  "Usa questo mazzo": "Dieses Deck benutzen",
+  "Questa stanza è scaduta, durano 24 ore.": "Dieser Raum ist abgelaufen, Räume halten 24 Stunden.",
+  "Questa stanza non c'è più.": "Diesen Raum gibt es nicht mehr."
 };

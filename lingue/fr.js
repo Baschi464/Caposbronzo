@@ -586,5 +586,7 @@ Lingue.testi.fr = {
   "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Il est publié. Si tu le modifies, les autres ne voient les changements que quand tu le mets à jour.",
   "Aggiorna il mazzo pubblicato": "Mettre à jour le paquet publié",
   "Mazzo pubblicato aggiornato": "Paquet publié mis à jour",
-  "Usa questo mazzo": "Utiliser ce paquet"
+  "Usa questo mazzo": "Utiliser ce paquet",
+  "Questa stanza è scaduta, durano 24 ore.": "Cette salle a expiré, elles durent 24 heures.",
+  "Questa stanza non c'è più.": "Cette salle n'existe plus."
 };
