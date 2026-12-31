@@ -578,11 +578,13 @@ Lingue.testi.pt = {
   "Togli dai pubblicati": "Deixar de publicar",
   "Tocca ancora per toglierlo": "Toca outra vez para o tirar",
   "Mazzo tolto dai pubblicati": "Baralho retirado",
-  "È pubblicato. Se lo modifichi, toglilo e pubblicalo di nuovo.": "Está publicado. Se o modificares, tira-o e publica-o outra vez.",
   "Dai una stella": "Dar uma estrela",
   "Togli la stella": "Tirar a estrela",
   "Stelle: {0}": "Estrelas: {0}",
   "Cerca per nome o autore": "Procurar por nome ou autor",
   "Nessun mazzo trovato.": "Nenhum baralho encontrado.",
-  "Non ci riesco, riprova più tardi.": "Não consigo, tenta mais tarde."
+  "Non ci riesco, riprova più tardi.": "Não consigo, tenta mais tarde.",
+  "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Está publicado. Se o modificares, os outros só veem as alterações quando o atualizares.",
+  "Aggiorna il mazzo pubblicato": "Atualizar o baralho publicado",
+  "Mazzo pubblicato aggiornato": "Baralho publicado atualizado"
 };

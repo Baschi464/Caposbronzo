@@ -106,7 +106,7 @@ The translations have not been checked by native speakers yet. To fix one, edit 
 
 The original deck has 23 challenges. Before creating a room you can copy it, remove or edit challenges, and write new ones. For each challenge you set the players, the presenter, how the winner is decided and how people drink. You can also write your own bets with your own starting odds, and one challenge can have several kinds at once: who wins, a number to reach, and your own phrases. Each kind has separate odds.
 
-Decks are saved on your phone. You can publish one for everybody and download decks made by others. You can unpublish yours at any time, but only from the phone that published it, because there are no accounts.
+Decks are saved on your phone. You can publish one for everybody and download decks made by others. If you edit yours, tap **Update the published deck** to put the new version online with the same link and stars. You can also unpublish it at any time. Both work only from the phone that published it, because there are no accounts.
 
 Anyone can give one star to a deck. The list shows the decks with the most stars first, and you can search it by name or author. When there are more than 1000 published decks, the oldest one that has never received a star is removed. Its author still has it on their phone.
 

@@ -578,11 +578,13 @@ Lingue.testi.en = {
   "Togli dai pubblicati": "Unpublish",
   "Tocca ancora per toglierlo": "Tap again to unpublish",
   "Mazzo tolto dai pubblicati": "Deck unpublished",
-  "È pubblicato. Se lo modifichi, toglilo e pubblicalo di nuovo.": "It's published. If you edit it, unpublish it and publish it again.",
   "Dai una stella": "Give a star",
   "Togli la stella": "Remove the star",
   "Stelle: {0}": "Stars: {0}",
   "Cerca per nome o autore": "Search by name or author",
   "Nessun mazzo trovato.": "No decks found.",
-  "Non ci riesco, riprova più tardi.": "I can't do it, try again later."
+  "Non ci riesco, riprova più tardi.": "I can't do it, try again later.",
+  "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "It's published. If you edit it, others see the changes only after you update it.",
+  "Aggiorna il mazzo pubblicato": "Update the published deck",
+  "Mazzo pubblicato aggiornato": "Published deck updated"
 };

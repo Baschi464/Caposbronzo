@@ -578,11 +578,13 @@ Lingue.testi.de = {
   "Togli dai pubblicati": "Nicht mehr veröffentlichen",
   "Tocca ancora per toglierlo": "Nochmal tippen zum Entfernen",
   "Mazzo tolto dai pubblicati": "Deck nicht mehr öffentlich",
-  "È pubblicato. Se lo modifichi, toglilo e pubblicalo di nuovo.": "Es ist veröffentlicht. Wenn du es änderst, entferne es und veröffentliche es neu.",
   "Dai una stella": "Stern geben",
   "Togli la stella": "Stern entfernen",
   "Stelle: {0}": "Sterne: {0}",
   "Cerca per nome o autore": "Nach Name oder Autor suchen",
   "Nessun mazzo trovato.": "Kein Deck gefunden.",
-  "Non ci riesco, riprova più tardi.": "Das klappt nicht, versuch es später noch mal."
+  "Non ci riesco, riprova più tardi.": "Das klappt nicht, versuch es später noch mal.",
+  "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Es ist veröffentlicht. Wenn du es änderst, sehen andere das erst, wenn du es aktualisierst.",
+  "Aggiorna il mazzo pubblicato": "Veröffentlichtes Deck aktualisieren",
+  "Mazzo pubblicato aggiornato": "Veröffentlichtes Deck aktualisiert"
 };

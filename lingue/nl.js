@@ -578,11 +578,13 @@ Lingue.testi.nl = {
   "Togli dai pubblicati": "Niet meer publiceren",
   "Tocca ancora per toglierlo": "Tik nog eens om weg te halen",
   "Mazzo tolto dai pubblicati": "Kaartset weggehaald",
-  "È pubblicato. Se lo modifichi, toglilo e pubblicalo di nuovo.": "Hij is gepubliceerd. Als je hem aanpast, haal hem dan weg en publiceer hem opnieuw.",
   "Dai una stella": "Geef een ster",
   "Togli la stella": "Haal de ster weg",
   "Stelle: {0}": "Sterren: {0}",
   "Cerca per nome o autore": "Zoek op naam of maker",
   "Nessun mazzo trovato.": "Geen kaartsets gevonden.",
-  "Non ci riesco, riprova più tardi.": "Dat lukt niet, probeer het later nog eens."
+  "Non ci riesco, riprova più tardi.": "Dat lukt niet, probeer het later nog eens.",
+  "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Hij is gepubliceerd. Pas je hem aan, dan zien anderen dat pas als je hem bijwerkt.",
+  "Aggiorna il mazzo pubblicato": "Werk de gepubliceerde kaartset bij",
+  "Mazzo pubblicato aggiornato": "Gepubliceerde kaartset bijgewerkt"
 };

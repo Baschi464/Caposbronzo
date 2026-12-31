@@ -48,6 +48,7 @@ class Archivio {
    mazzi/ID     il mazzo intero
    vetrina/ID   la voce dell'elenco: n nome, a autore, c sfide, t data, s stelle (manca finché non ne riceve una)
    chiavi/ID    la chiave di chi l'ha pubblicato. Nessuno può leggerla: serve per toglierlo
+   prova/ID     la chiave ripetuta da chi aggiorna il proprio mazzo (p), con l'ora (t): vale solo in quel momento. Non si legge
    stelle/ID    chi ha dato la stella, con un codice a caso per ogni telefono e mazzo. Non si legge
    numero       quanti mazzi ci sono (n), l'ultimo aggiunto o tolto (id) e, per togliere un mazzo proprio, la chiave (p)
    collega: funzione che restituisce il database quando è pronto. memoria: come in Archivio. */
@@ -77,6 +78,13 @@ class Vetrina {
     this.memoria.set('pubblicati', this.miei.concat([{ id, chiave, locale: mazzo.id }]));
     if (n > LIMITE) try { await this.faiPosto(db, id) } catch (e) { console.error(e) }
     return id;
+  }
+  // mette online il mazzo com'è adesso, con lo stesso link e le stesse stelle
+  async aggiorna(mazzo, autore) {
+    if (!mazzo.carte.length) throw errore('Il mazzo è vuoto.');
+    const db = await this.collega(), x = this.copiaDi(mazzo.id), v = x && await this.voce(x.id); if (!v) { if (x) this.dimentica(x.id); throw errore('Questo mazzo non c\'è più.') }
+    const id = x.id, d = { nome: mazzo.nome, autore: autore || v.autore, carte: mazzo.carte };
+    await this.riprova(() => db.ref().update({ ['prova/' + id]: { p: x.chiave, t: G.firebase.database.ServerValue.TIMESTAMP }, ['mazzi/' + id]: JSON.stringify(d), ['vetrina/' + id + '/n']: d.nome, ['vetrina/' + id + '/a']: d.autore, ['vetrina/' + id + '/c']: d.carte.length }));
   }
   async togli(id) {
     const db = await this.collega(), x = this.mio(id); if (!x) return;

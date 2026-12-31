@@ -578,11 +578,13 @@ Lingue.testi.ja = {
   "Togli dai pubblicati": "公開をやめる",
   "Tocca ancora per toglierlo": "もう一度タップで取り下げ",
   "Mazzo tolto dai pubblicati": "公開をやめました",
-  "È pubblicato. Se lo modifichi, toglilo e pubblicalo di nuovo.": "公開中です。編集したら、一度取り下げてもう一度公開してください。",
   "Dai una stella": "星をつける",
   "Togli la stella": "星を外す",
   "Stelle: {0}": "星：{0}",
   "Cerca per nome o autore": "名前か作者で検索",
   "Nessun mazzo trovato.": "デッキが見つかりません。",
-  "Non ci riesco, riprova più tardi.": "できません。あとで試してください。"
+  "Non ci riesco, riprova più tardi.": "できません。あとで試してください。",
+  "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "公開中です。編集した内容は、更新するまでほかの人には見えません。",
+  "Aggiorna il mazzo pubblicato": "公開中のデッキを更新",
+  "Mazzo pubblicato aggiornato": "公開中のデッキを更新しました"
 };

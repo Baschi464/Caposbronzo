@@ -578,11 +578,13 @@ Lingue.testi.fr = {
   "Togli dai pubblicati": "Ne plus publier",
   "Tocca ancora per toglierlo": "Touche encore pour le retirer",
   "Mazzo tolto dai pubblicati": "Paquet retiré",
-  "È pubblicato. Se lo modifichi, toglilo e pubblicalo di nuovo.": "Il est publié. Si tu le modifies, retire-le et publie-le à nouveau.",
   "Dai una stella": "Donner une étoile",
   "Togli la stella": "Retirer l'étoile",
   "Stelle: {0}": "Étoiles : {0}",
   "Cerca per nome o autore": "Chercher par nom ou auteur",
   "Nessun mazzo trovato.": "Aucun paquet trouvé.",
-  "Non ci riesco, riprova più tardi.": "Je n'y arrive pas, réessaie plus tard."
+  "Non ci riesco, riprova più tardi.": "Je n'y arrive pas, réessaie plus tard.",
+  "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Il est publié. Si tu le modifies, les autres ne voient les changements que quand tu le mets à jour.",
+  "Aggiorna il mazzo pubblicato": "Mettre à jour le paquet publié",
+  "Mazzo pubblicato aggiornato": "Paquet publié mis à jour"
 };

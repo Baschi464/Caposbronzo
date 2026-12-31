@@ -578,11 +578,13 @@ Lingue.testi.es = {
   "Togli dai pubblicati": "Dejar de publicar",
   "Tocca ancora per toglierlo": "Toca otra vez para quitarlo",
   "Mazzo tolto dai pubblicati": "Mazo retirado",
-  "È pubblicato. Se lo modifichi, toglilo e pubblicalo di nuovo.": "Está publicado. Si lo modificas, quítalo y vuelve a publicarlo.",
   "Dai una stella": "Dar una estrella",
   "Togli la stella": "Quitar la estrella",
   "Stelle: {0}": "Estrellas: {0}",
   "Cerca per nome o autore": "Buscar por nombre o autor",
   "Nessun mazzo trovato.": "No se ha encontrado ningún mazo.",
-  "Non ci riesco, riprova più tardi.": "No lo consigo, prueba más tarde."
+  "Non ci riesco, riprova più tardi.": "No lo consigo, prueba más tarde.",
+  "È pubblicato. Se lo modifichi, gli altri vedono le modifiche solo quando lo aggiorni.": "Está publicado. Si lo modificas, los demás ven los cambios solo cuando lo actualices.",
+  "Aggiorna il mazzo pubblicato": "Actualizar el mazo publicado",
+  "Mazzo pubblicato aggiornato": "Mazo publicado actualizado"
 };

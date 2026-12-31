@@ -10,7 +10,7 @@
     "mazzi": {
       "$id": {
         ".read": true,
-        ".write": "(!data.exists() && newData.exists()) || (data.exists() && !newData.exists() && !newData.parent().parent().child('vetrina').child($id).exists())",
+        ".write": "(!data.exists() && newData.exists()) || (data.exists() && !newData.exists() && !newData.parent().parent().child('vetrina').child($id).exists()) || (data.exists() && newData.exists() && newData.parent().parent().child('prova').child($id).child('t').val() === now)",
         ".validate": "newData.isString() && newData.val().length < 30000 && newData.parent().parent().child('vetrina').child($id).exists()"
       }
     },
@@ -20,12 +20,15 @@
         ".write": "newData.parent().parent().child('numero').child('id').val() === $id && newData.parent().parent().child('numero').child('n').val() !== root.child('numero').child('n').val() && ((!data.exists() && newData.exists() && !newData.child('s').exists() && newData.parent().parent().child('chiavi').child($id).isString()) || (data.exists() && !newData.exists() && !newData.parent().parent().child('mazzi').child($id).exists() && ((root.child('chiavi').child($id).exists() && newData.parent().parent().child('numero').child('p').val() === root.child('chiavi').child($id).val()) || (!data.child('s').exists() && root.child('numero').child('n').val() > 1000))))",
         ".validate": "newData.hasChildren(['n','a','c','t']) && newData.parent().parent().child('mazzi').child($id).exists()",
         "n": {
+          ".write": "data.exists() && newData.exists() && newData.parent().parent().parent().child('prova').child($id).child('t').val() === now",
           ".validate": "newData.isString() && newData.val().length <= 30"
         },
         "a": {
+          ".write": "data.exists() && newData.exists() && newData.parent().parent().parent().child('prova').child($id).child('t').val() === now",
           ".validate": "newData.isString() && newData.val().length <= 14"
         },
         "c": {
+          ".write": "data.exists() && newData.exists() && newData.parent().parent().parent().child('prova').child($id).child('t').val() === now",
           ".validate": "newData.isNumber() && newData.val() <= 60"
         },
         "t": {
@@ -83,6 +86,21 @@
       },
       "$altro": {
         ".validate": false
+      }
+    },
+    "prova": {
+      "$id": {
+        ".write": "root.child('vetrina').child($id).exists() && root.child('chiavi').child($id).exists() && newData.child('p').val() === root.child('chiavi').child($id).val()",
+        ".validate": "newData.hasChildren(['p', 't'])",
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "p": {
+          ".validate": "newData.isString()"
+        },
+        "$altro": {
+          ".validate": false
+        }
       }
     }
   }
